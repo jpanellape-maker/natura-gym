@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Natura Gym · Río Cuarto</title>
-<meta name="description" content="Natura Gym and Fitness: musculación, funcional, calistenia, cross y kinesiología en Av. Marconi 853, Río Cuarto. Clases, profes y planes.">
+<meta name="description" content="Natura Gym and Fitness: musculación, funcional, calistenia, cross, kinesiología, nutrición y estética en Av. Marconi 853, Río Cuarto. Clases, profes, planes y comunidad.">
 <meta name="theme-color" content="#0F1216">
 <link rel="icon" href="recursos/logo.png">
 <link rel="stylesheet" href="estilos/ds.css">
@@ -25,12 +25,14 @@
       <a class="parada" href="#sala">La sala</a>
       <a class="parada" href="#clases">Clases</a>
       <a class="parada" href="#profes">Profes</a>
-      <a class="parada" href="#planes">Planes</a>
+      <a class="parada" href="#integral">Integral</a>
       <a class="parada" href="#beneficios">Beneficios</a>
+      <a class="parada" href="#planes">Planes</a>
+      <a class="parada" href="#comunidad">Comunidad</a>
       <a class="parada" href="#donde">Dónde</a>
       <div class="cuenta-btns" id="cuenta-btns">
-        <a class="btn btn-fantasma btn-compacto" href="ingresar.html" id="btn-ingresar">Iniciar sesión</a>
-        <a class="btn btn-primario btn-compacto" href="registro.html" id="btn-registrarse">Registrate</a>
+        <a class="btn btn-fantasma btn-compacto" id="btn-ingresar" href="#" target="_blank" rel="noopener" hidden>Ingresar</a>
+        <a class="btn btn-primario btn-compacto" id="btn-info-barra" href="#" target="_blank" rel="noopener">Más información</a>
       </div>
     </nav>
   </div>
@@ -47,8 +49,8 @@
       <h1 id="lema"></h1>
       <p class="dice" id="bajada"></p>
       <div class="acciones">
-        <a class="btn btn-primario btn-grande" href="#planes">Ver planes</a>
-        <a class="btn btn-fantasma btn-grande" id="btn-wa-arriba" href="#" target="_blank" rel="noopener">Escribinos</a>
+        <a class="btn btn-primario btn-grande" id="btn-wa-arriba" href="#" target="_blank" rel="noopener">Más información</a>
+        <a class="btn btn-fantasma btn-grande" href="#sala">Conocé el gym</a>
       </div>
     </div>
     <a class="siguiente" href="#sala">Siguiente parada: <b>la sala</b> <i data-ic="chev"></i></a>
@@ -62,7 +64,13 @@
       <p class="dice">Musculación y funcional en dos salas, con un profe en el piso desde Premium. Abierta de <b>6:30 a 22:00</b> de lunes a viernes y los sábados a la mañana.</p>
       <a class="siguiente" href="#clases">Siguiente parada: <b>una clase</b> <i data-ic="chev"></i></a>
     </div>
-    <div class="fotos" id="fotos-sala"></div>
+    <div class="carrusel" id="carrusel" role="group" aria-roledescription="carrusel" aria-label="Fotos del gym">
+      <div class="diapos" id="diapos"></div>
+      <div class="carrusel-pie">
+        <div class="tramos" id="tramos"></div>
+        <button class="btn-icono" type="button" id="carrusel-pausa"></button>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -71,7 +79,7 @@
     <div class="cab">
       <div>
         <h2>Después, una clase</h2>
-        <p class="dice">Ocho clases distintas, casi todas con tres turnos por semana, y todas incluidas desde Premium. Cuando tengas tu cuenta, reservás el lugar desde el celular.</p>
+        <p class="dice">Ocho clases distintas, casi todas con tres turnos por semana, y todas incluidas desde Premium. Consultá el cupo en el mostrador o por WhatsApp.</p>
       </div>
       <div class="reels-ctl">
         <button class="btn-icono" id="reels-antes" type="button" aria-label="Clases anteriores"><i data-ic="atras"></i></button>
@@ -89,6 +97,25 @@
     <h2>Quién te va a recibir</h2>
     <p class="dice">Para que el primer día ya sepas a quién buscar. Cada uno arma rutinas y da clases; el que te recibe te presenta al resto.</p>
     <div class="equipo" id="equipo"></div>
+    <a class="siguiente" href="#integral">Siguiente parada: <b>el centro integral</b> <i data-ic="chev"></i></a>
+  </div>
+</section>
+
+<section id="integral" class="parada-sec integral">
+  <div class="int">
+    <h2>Pasillo adentro, el centro integral</h2>
+    <p class="dice">Kinesiología, nutrición y estética en el mismo lugar donde entrenás. Si algo duele o querés ir más lejos, no tenés que buscar afuera.</p>
+    <div class="areas" id="areas"></div>
+    <a class="siguiente" href="#beneficios">Siguiente parada: <b>los beneficios</b> <i data-ic="chev"></i></a>
+  </div>
+</section>
+
+<section id="beneficios" class="parada-sec beneficios">
+  <div class="int">
+    <h2>Lo que viene con ser socio</h2>
+    <p class="dice">Días del bar con la bebida más barata o gratis, formas de pagar que convienen y convenios con obras sociales, gremios y universidades.</p>
+    <div class="dias" id="beneficios-dias"></div>
+    <div class="beneficios-grupos" id="beneficios-grupos"></div>
     <a class="siguiente" href="#planes">Siguiente parada: <b>el mostrador</b> <i data-ic="chev"></i></a>
   </div>
 </section>
@@ -98,9 +125,9 @@
     <div class="cab">
       <div>
         <h2>Al final, el mostrador</h2>
-        <p class="dice">Tres planes. El precio cambia solo cuando elegís mensual o tres meses, o marcás efectivo; no hay asteriscos que leer.</p>
+        <p class="dice" id="planes-dice"></p>
       </div>
-      <div class="planes-ctl">
+      <div class="planes-ctl" id="planes-ctl">
         <div class="seg" id="seg-periodo" role="group" aria-label="Período">
           <button type="button" data-per="mensual" aria-pressed="true">Mensual</button>
           <button type="button" data-per="tri" aria-pressed="false">3 meses · precio congelado</button>
@@ -110,16 +137,18 @@
     </div>
     <div class="planes" id="planes-grid"></div>
     <div class="nota" id="nota-planes"></div>
-    <a class="siguiente" href="#beneficios">Siguiente parada: <b>el bar</b> <i data-ic="chev"></i></a>
+    <a class="siguiente" href="#comunidad">Siguiente parada: <b>la comunidad</b> <i data-ic="chev"></i></a>
   </div>
 </section>
 
-<section id="beneficios" class="parada-sec beneficios">
+<section id="comunidad" class="parada-sec comunidad">
   <div class="int">
-    <h2>Y de yapa, el bar</h2>
-    <p class="dice">Lo que viene con ser socio además de entrenar: días con la bebida más barata o gratis, formas de pagar que convienen y descuentos según el plan.</p>
-    <div class="dias" id="beneficios-dias"></div>
-    <div class="beneficios-grupos" id="beneficios-grupos"></div>
+    <h2>Y afuera de la sala, la comunidad</h2>
+    <p class="dice">Bicicleteadas, charlas los sábados, ferias y fiestas. La gente con la que entrenás es la que después te cruzás en el parque.</p>
+    <div class="novedades">
+      <div class="proximas" id="proximas"></div>
+      <div class="grupo-b siempre"><h3>Todo el año</h3><dl id="siempre"></dl></div>
+    </div>
     <a class="siguiente" href="#donde">Última parada: <b>cómo llegar</b> <i data-ic="chev"></i></a>
   </div>
 </section>
@@ -141,7 +170,12 @@
 
 </main>
 
-<footer>Natura Gym and Fitness · Río Cuarto, Córdoba · <a href="registro.html">Registrate</a> · <a href="ingresar.html">Iniciar sesión</a></footer>
+<section class="alianzas" aria-label="Alianzas">
+  <h2 class="int">Alianzas</h2>
+  <div class="cinta"><div class="cinta-pista" id="cinta"></div></div>
+</section>
+
+<footer>Natura Gym and Fitness · Río Cuarto, Córdoba · <a id="pie-wa" href="#" target="_blank" rel="noopener">Más información</a></footer>
 
 <script src="js/ds.js"></script>
 <script src="datos/contenido.js"></script>
@@ -151,15 +185,51 @@ const C=CONTENIDO;
 const wa=txt=>`https://wa.me/${C.gym.whatsapp}${txt?'?text='+encodeURIComponent(txt):''}`;
 $$('i[data-ic]').forEach(i=>i.outerHTML=ic(i.dataset.ic));
 const marcador=(txt,icono='camara')=>`<span class="etq">${ic(icono)}${txt}</span>`;
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-/* ---- entrada ---- */
+/* ---- entrada ----
+   Por ahora no hay alta ni cobro en la página (reunión con Yani, 24/09): todo botón
+   de «quiero ser socio» abre WhatsApp. «Ingresar» lleva a Mis Actividades si hay link. */
+const INFO='Hola, quiero más información del gym';
 $('#lema').innerHTML=`${C.gym.lema[0]}<em>${C.gym.lema[1]}</em>`;
 $('#bajada').textContent=C.gym.bajada;
-$('#btn-wa-arriba').href=wa('Hola, quiero saber más del gym');
-$('#etq-video').innerHTML=`${ic('camara')} Video del recorrido · lo pasa el gym`;
+['#btn-wa-arriba','#btn-info-barra','#pie-wa'].forEach(s=>$(s).href=wa(INFO));
+if(C.gym.misActividades){$('#btn-ingresar').href=C.gym.misActividades;$('#btn-ingresar').hidden=false;}
+const medio=src=>/\.(mp4|webm)$/i.test(src)?`<video src="${src}" autoplay muted loop playsinline></video>`:`<img src="${src}" alt="">`;
+if(C.portada.foto)$('#video-puerta').innerHTML=medio(C.portada.foto);
+else $('#etq-video').innerHTML=`${ic('camara')} ${C.portada.etiqueta}`;
 
-/* ---- la sala ---- */
-$('#fotos-sala').innerHTML=C.espacios.slice(0,3).map(e=>`<div class="foto">${marcador(e)}</div>`).join('');
+/* ---- la sala: las fotos pasan solas ----
+   Cada foto es un tramo de línea abajo que se llena mientras está a la vista, igual
+   que la barra. Se frena con el botón, con el mouse o el foco encima y fuera de
+   pantalla; con movimiento reducido arranca frenado. */
+const E=C.espacios,diapos=$('#diapos'),tramos=$('#tramos'),pausa=$('#carrusel-pausa'),car=$('#carrusel');
+diapos.innerHTML=E.map((e,i)=>`<div class="foto diapo" role="group" aria-roledescription="foto" aria-label="${i+1} de ${E.length}: ${e.nombre}">${e.foto?`<img src="${e.foto}" alt="">`:''}${marcador(e.foto?e.nombre:e.nombre+' · foto del gym')}</div>`).join('');
+tramos.innerHTML=E.map(e=>`<button type="button" aria-label="Ver ${e.nombre}"><i></i></button>`).join('');
+const DURA=5000;
+let actual=0,pausado=quieto,encima=false,aLaVista=false,trans=0,ult=performance.now();
+function mostrar(i){
+  actual=(i+E.length)%E.length;trans=0;
+  $$('.diapo',diapos).forEach((d,n)=>{d.classList.toggle('activa',n===actual);d.setAttribute('aria-hidden',String(n!==actual));});
+  $$('button',tramos).forEach((b,n)=>{b.setAttribute('aria-current',String(n===actual));b.firstChild.style.transform=`scaleX(${n<actual||(n===actual&&pausado)?1:0})`;});
+}
+function tic(t){
+  const d=t-ult;ult=t;
+  if(!pausado&&!encima&&aLaVista&&!document.hidden){
+    trans+=d;
+    const f=Math.min(1,trans/DURA);
+    tramos.children[actual].firstChild.style.transform=`scaleX(${f})`;
+    if(f>=1)mostrar(actual+1);
+  }
+  requestAnimationFrame(tic);
+}
+function pintarPausa(){pausa.innerHTML=ic(pausado?'play':'pausa');pausa.setAttribute('aria-label',pausado?'Pasar las fotos solas':'Pausar las fotos');}
+pausa.onclick=()=>{pausado=!pausado;pintarPausa();};
+$$('button',tramos).forEach((b,n)=>b.onclick=()=>mostrar(n));
+car.addEventListener('pointerenter',()=>encima=true);car.addEventListener('pointerleave',()=>encima=false);
+car.addEventListener('focusin',()=>encima=true);car.addEventListener('focusout',()=>encima=false);
+new IntersectionObserver(es=>aLaVista=es[0].isIntersecting).observe(car);
+mostrar(0);pintarPausa();requestAnimationFrame(tic);
 
 /* ---- clases ----
    Carrusel: se ven pocas clases a la vez (lo que diga --a-la-vez en el CSS) y las
@@ -181,7 +251,7 @@ function reelsMover(d){
   const paso=reels.firstElementChild.offsetWidth+parseFloat(getComputedStyle(reels).columnGap)||1;
   const tanda=Math.max(1,Math.round(reels.clientWidth/paso));
   const i=Math.max(0,Math.round(reels.scrollLeft/paso)+d*tanda);
-  reels.scrollTo({left:i*paso,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  reels.scrollTo({left:i*paso,behavior:quieto?'auto':'smooth'});
 }
 antes.onclick=()=>reelsMover(-1);
 despues.onclick=()=>reelsMover(1);
@@ -190,25 +260,46 @@ addEventListener('resize',reelsEstado);
 reelsEstado();
 
 /* ---- profes ---- */
-$('#equipo').innerHTML=C.profes.map(p=>`<div class="p"><div class="foto"><i aria-hidden="true">${p.ini}</i>${marcador(C.profesEjemplo?'Foto y nombre · los pasa el gym':'Foto')}</div><div><b>${p.nombre}</b><small>${p.que}</small></div></div>`).join('');
+$('#equipo').innerHTML=C.profes.map(p=>`<div class="p"><div class="foto">${p.foto?`<img src="${p.foto}" alt="">`:`<i aria-hidden="true">${p.ini}</i>${marcador('Foto con la remera del gym')}`}</div><div><b>${p.nombre}</b>${p.que?`<small>${p.que}</small>`:''}</div></div>`).join('');
 
-/* ---- planes ---- */
+/* ---- centro integral ---- */
+$('#areas').innerHTML=C.integral.map(a=>{
+  const nom=a.nombre.toLowerCase();
+  const link=a.contactoWa?`https://wa.me/${a.contactoWa}?text=${encodeURIComponent('Hola, quiero un turno de '+nom)}`:wa('Hola, quiero información de '+nom);
+  return `<div class="area">
+    <div class="foto">${a.foto?`<img src="${a.foto}" alt="">`:marcador('Foto de '+nom)}</div>
+    <div><h3>${a.nombre}</h3><p>${a.detalle}</p>${a.quienes.length?`<p class="quienes">Te atienden ${a.quienes.join(' y ')}</p>`:''}</div>
+    <a class="enlace" href="${link}" target="_blank" rel="noopener">${a.contactoWa?'Pedir turno':'Consultar'}${a.contacto?` · ${a.contacto}`:''}${ic('chev')}</a>
+  </div>`;}).join('');
+
+/* ---- planes ----
+   Con C.mostrarPrecios en false (hoy, a pedido de Dante) no se ve ningún precio:
+   cada plan dice qué incluye y el botón abre WhatsApp con el plan en el mensaje. */
+const conPrecio=C.mostrarPrecios;
 let periodo='mensual';
+$('#planes-ctl').hidden=!conPrecio;
+$('#planes-dice').textContent=conPrecio
+  ?'Tres planes. El precio cambia solo cuando elegís mensual o tres meses, o marcás efectivo; no hay asteriscos que leer.'
+  :'Tres planes: cambia cuánto te acompaña el profe y qué viene incluido. El precio y las promos del mes te los pasamos por WhatsApp.';
 function planes(){
   const ef=$('#efectivo').checked;
   $('#planes-grid').innerHTML=C.planes.map(p=>{
     const base=periodo==='mensual'?p.mensual:p.tri;
     const precio=ef?Math.round(base*(1-C.descuentoEfectivo)):base;
+    const msj=`Hola, quiero más información del plan ${p.nombre}`+(conPrecio?` (${periodo==='tri'?'3 meses':'mensual'}${ef?', efectivo':''})`:'');
     return `<div class="plan ${p.elegido?'elegido':''}">
       ${p.elegido?'<span class="etq">El más elegido</span>':''}
       <div><h3>${p.nombre}</h3><p class="resumen">${p.resumen}</p></div>
-      <div><div class="precio">${ARS(precio)}<small>por mes</small></div>
-      <div class="tachado">${ef?`<s>${ARS(base)}</s> sin descuento`:(periodo==='tri'?p.triNota:'&nbsp;')}</div></div>
+      ${conPrecio?`<div><div class="precio">${ARS(precio)}<small>por mes</small></div>
+      <div class="tachado">${ef?`<s>${ARS(base)}</s> sin descuento`:(periodo==='tri'?p.triNota:'&nbsp;')}</div></div>`:''}
       <ul>${p.items.map(([k,t])=>`<li class="${k}">${ic(k==='si'?'tilde':k==='no'?'menos':'mas')}<span>${t}</span></li>`).join('')}</ul>
-      <a class="btn ${p.elegido?'btn-primario':'btn-secundario'}" href="registro.html?plan=${p.id}&periodo=${periodo==='tri'?'trimestral':'mensual'}${ef?'&medio=efectivo':''}">Elegir ${p.nombre}</a>
+      <a class="btn ${p.elegido?'btn-primario':'btn-secundario'}" href="${wa(msj)}" target="_blank" rel="noopener">${ic('wa')}Más información</a>
     </div>`;
   }).join('');
-  $('#nota-planes').innerHTML=`${ic('info')}<span>${periodo==='tri'?'El trimestral se paga con Naranja X (Plan Z), Visa o Mastercard y el precio queda congelado tres meses.':'El 10 % de descuento en efectivo no se acumula con otras promos.'} Con Básico, las clases grupales se pagan aparte. Al elegir un plan te registrás y pagás desde el celular: Mercado Pago, tarjeta, transferencia o efectivo en el gym. ¿Dudas? <a href="${wa('Hola, tengo una duda sobre los planes')}" target="_blank" rel="noopener">Escribinos</a>.</span>`;
+  const detalle=conPrecio
+    ?(periodo==='tri'?'El trimestral se paga con Naranja X (Plan Z), Visa o Mastercard y el precio queda congelado tres meses.':'El 10 % de descuento en efectivo no se acumula con otras promos.')
+    :'Hay plan mensual y de tres meses con precio congelado, y 10 % menos en efectivo.';
+  $('#nota-planes').innerHTML=`${ic('info')}<span>${detalle} Con Básico, las clases grupales se pagan aparte. ${C.comoPagar}</span>`;
 }
 $$('#seg-periodo button').forEach(b=>b.onclick=()=>{periodo=b.dataset.per;$$('#seg-periodo button').forEach(x=>x.setAttribute('aria-pressed',x===b));planes();});
 $('#efectivo').onchange=planes;
@@ -221,19 +312,36 @@ $('#beneficios-dias').innerHTML=B.filter(b=>b.tipo==='dia').map(b=>`<div class="
 const GRUPOS=[['pago','Al pagar'],['plan','Con tu plan'],['convenio','Convenios']];
 $('#beneficios-grupos').innerHTML=GRUPOS.map(([k,t])=>{const xs=B.filter(b=>b.tipo===k);return xs.length?`<div class="grupo-b"><h3>${t}</h3><dl>${xs.map(b=>`<div><dt>${b.titulo}${desdePlan(b)}</dt><dd>${b.marca?`<b>${b.marca}</b> · `:''}${b.detalle}</dd></div>`).join('')}</dl></div>`:'';}).join('');
 
+/* ---- comunidad ----
+   Lo que tiene fecha va arriba, lo más cercano primero, y se cae solo cuando pasa.
+   Lo que se repite va en la lista de al lado. */
+const hoy=new Date().toLocaleDateString('sv');
+const proximas=C.novedades.filter(n=>n.fecha&&n.fecha>=hoy).sort((a,b)=>a.fecha.localeCompare(b.fecha));
+$('#proximas').innerHTML=proximas.map(n=>`<article class="nov">
+  <div class="foto">${n.foto?`<img src="${n.foto}" alt="">`:marcador('Flyer')}</div>
+  <div><span class="cuando">${n.cuando} · ${n.tipo}</span><h3>${n.titulo}</h3><p>${n.detalle}</p>
+  <a class="enlace" href="${wa('Hola, quiero sumarme a '+n.titulo)}" target="_blank" rel="noopener">Quiero ir${ic('chev')}</a></div>
+</article>`).join('');
+$('#proximas').hidden=!proximas.length;
+$('#siempre').innerHTML=C.novedades.filter(n=>!n.fecha).map(n=>`<div><dt>${n.titulo}<span class="badge">${n.cuando}</span></dt><dd>${n.detalle}</dd></div>`).join('');
+
 /* ---- dónde ---- */
 $('#mapa').innerHTML=marcador('Mapa · abrir en Google Maps','mapa');
 $('#direccion').innerHTML=`<b>${C.gym.direccion}</b>. ${C.gym.horario}.`;
-$('#contacto-datos').innerHTML=`<dt>WhatsApp</dt><dd>${C.gym.whatsappTexto}</dd><dt>Instagram</dt><dd>@${C.gym.instagram}</dd><dt>Convenios</dt><dd>${C.gym.convenios.join(' · ')}</dd><dt>Kinesiología</dt><dd>${C.kinesiologia.telefono}</dd>`;
-$('#btn-wa').href=wa('Hola, quiero saber más del gym');
+$('#contacto-datos').innerHTML=`<dt>WhatsApp</dt><dd>${C.gym.whatsappTexto}</dd><dt>Instagram</dt><dd>@${C.gym.instagram}</dd><dt>Kinesiología</dt><dd>${C.kinesiologia.telefono}</dd>`;
+$('#btn-wa').href=wa(INFO);
 $('#btn-ig').href=`https://instagram.com/${C.gym.instagram}`;
 const abrirMapa=()=>window.open(C.gym.mapa,'_blank','noopener');
 $('#mapa').onclick=abrirMapa;$('#mapa').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();abrirMapa();}};
 
+/* ---- alianzas: la cinta corre sola; va dos veces seguidas para que no tenga corte ---- */
+const logos=C.alianzas.map(a=>`<span class="marca-a">${a.logo?`<img src="${a.logo}" alt="${a.nombre}">`:a.nombre}</span>`).join('');
+$('#cinta').innerHTML=`<div>${logos}</div><div aria-hidden="true">${logos}</div>`;
+
 /* ---- navegación: menú, parada activa y progreso del recorrido ---- */
 const menu=$('#menu'),nav=$('#nav');
 menu.innerHTML=ic('menu');
-const angosto=()=>matchMedia('(max-width:860px)').matches;
+const angosto=()=>matchMedia('(max-width:1100px)').matches;
 function cerrar(){if(angosto()){nav.hidden=true;menu.setAttribute('aria-expanded','false');}}
 menu.onclick=()=>{const ab=nav.hidden;nav.hidden=!ab;menu.setAttribute('aria-expanded',String(ab));};
 $$('a',nav).forEach(a=>a.addEventListener('click',cerrar));
@@ -265,9 +373,6 @@ function medir(){
 }
 addEventListener('scroll',medir,{passive:true});addEventListener('resize',medir);medir();
 
-// Con sesión iniciada, «Iniciar sesión / Registrate» pasa a ser «Perfil» (el socio va a su
-// perfil; el staff, a su panel). La sesión de verdad se verifica en perfil.html.
-try{const s=JSON.parse(localStorage.getItem('ng-sesion')||'null');if(s){$('#cuenta-btns').innerHTML=`<a class="btn btn-primario btn-compacto" href="perfil/index.html" id="btn-perfil">${ic('socio')}Perfil</a>`;}}catch(e){}
 </script>
 </body>
 </html>

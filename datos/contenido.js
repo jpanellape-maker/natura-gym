@@ -14,7 +14,17 @@ window.CONTENIDO = {
     whatsappTexto: '358 572 5645',
     instagram: 'naturagym.riocuarto',
     convenios: ['Sancor Seguros', 'AGEC', 'Naranja X'],
+    // Link a «Mis Actividades», la app que el gym usa hoy para los socios. Mientras
+    // convivan, «Ingresar» lleva ahí. Vacío = no se muestra el botón.
+    misActividades: '',
   },
+
+  // Reunión con Yani (CM) del 24/09/2026: por ahora la página es una landing.
+  // Dante no quiere publicar precios: con false, los planes muestran qué incluye
+  // cada uno y el botón abre WhatsApp. Con true vuelven los precios y el toggle.
+  mostrarPrecios: false,
+  // Cómo se paga mientras no haya cobro en la página.
+  comoPagar: 'Pagás en el gym o por transferencia y mandás el comprobante al WhatsApp del gym.',
 
   // Planes reales (flyer de septiembre 2026). Los precios son por mes.
   // El trimestral «congela el precio por 3 meses» y varía según cantidad de clases.
@@ -43,17 +53,68 @@ window.CONTENIDO = {
     { nombre: 'Aero Box', dias: 'Lun · Mié · Vie', horas: '19:30', desc: 'Boxeo recreativo, no competitivo.' },
   ],
 
-  espacios: ['Sala de musculación', 'Sala de funcional', 'Recepción y bar', 'Kinesiología', 'Estética', 'Martes Comunidad · Natura Fest'],
+  // Portada: la foto aérea de drone (provisoria). `foto` = ruta de la imagen o video; vacío = marcador.
+  portada: { foto: '', etiqueta: 'Foto aérea del gym · la pasa el gym' },
 
-  // Nombres y especialidades DE EJEMPLO hasta que el gym pase los reales; la página los rotula así.
-  profesEjemplo: true,
+  // Fotos de las salas: pasan solas, como un slider. `foto` vacío = marcador con el nombre.
+  espacios: [
+    { nombre: 'Sala de musculación', foto: '' },
+    { nombre: 'Sala de funcional', foto: '' },
+    { nombre: 'Recepción y bar', foto: '' },
+    { nombre: 'Kinesiología', foto: '' },
+    { nombre: 'Estética', foto: '' },
+  ],
+
+  // Profes en el orden que pasó Yani (24/09). Fotos: todos con la remera del gym, en
+  // el mismo lugar. `que` vacío = falta que el gym diga qué da cada uno.
   profes: [
-    { ini: 'N', nombre: 'Nico', que: 'Musculación y fuerza · arma las rutinas' },
-    { ini: 'L', nombre: 'Lucía', que: 'Funcional y Aero Box' },
-    { ini: 'M', nombre: 'Matías', que: 'Cross Training y Calistenia' },
-    { ini: 'V', nombre: 'Valeria', que: 'Natura Senior' },
+    { ini: 'L', nombre: 'Leana', que: '', foto: '' },
+    { ini: 'F', nombre: 'Flor', que: '', foto: '' },
+    { ini: 'V', nombre: 'Valen', que: '', foto: '' },
+    { ini: 'D', nombre: 'Dante', que: 'Sala · turno noche', foto: '' },
   ],
   kinesiologia: { telefono: '358 413 5318' },
+
+  // Centro integral: lo que hay además de entrenar. Textos cortos; los completa el gym.
+  //   quienes → nombres de los profesionales (vacío = no se muestra la línea)
+  //   contacto → teléfono para turnos (vacío = WhatsApp general)
+  integral: [
+    { id: 'kinesiologia', nombre: 'Kinesiología', foto: '',
+      detalle: 'Rehabilitación de lesiones, masajes, relajación y recuperación después de entrenar.',
+      quienes: ['Fede', 'Lau'], contacto: '358 413 5318', contactoWa: '5493584135318' },
+    { id: 'nutricion', nombre: 'Nutrición', foto: '',
+      detalle: 'Un plan de alimentación que acompañe tu objetivo de entrenamiento.',
+      quienes: [], contacto: '', contactoWa: '' },
+    { id: 'estetica', nombre: 'Estética', foto: '',
+      detalle: 'Equipos de estética corporal. Desde Premium, con descuento en las primeras sesiones.',
+      quienes: [], contacto: '', contactoWa: '' },
+  ],
+
+  // Comunidad: lo que pasa en el gym fuera del entrenamiento. Se lee como noticias:
+  // arriba lo próximo con fecha, después lo que se repite. Para sumar una, una fila acá.
+  //   fecha → 'AAAA-MM-DD' si es un evento puntual (pasada la fecha, deja de mostrarse)
+  //   cuando → cómo se lee en la página
+  novedades: [
+    { fecha: '2026-10-10', cuando: 'Sáb 10/10 · 9:30', tipo: 'Salida', titulo: 'Bicicleteada Natura', detalle: 'Salimos todos juntos desde el gym. Traé tu bici; socios y amigos.', foto: '' },
+    { fecha: '2026-10-31', cuando: 'Octubre', tipo: 'Charla', titulo: 'Entre mates y café', detalle: 'Una charla abierta para conocernos y hablar de entrenamiento y bienestar.', foto: '' },
+    { fecha: null, cuando: 'Sábados', tipo: 'Charlas', titulo: 'Sábado Natura', detalle: 'Charlas de bienestar y comunidad los sábados a la mañana.', foto: '' },
+    { fecha: null, cuando: 'Martes', tipo: 'Feria', titulo: 'Martes Comunidad', detalle: 'Feria de emprendedores adentro del gym.', foto: '' },
+    { fecha: null, cuando: 'Al aire libre', tipo: 'Clase', titulo: 'Natura Open Air', detalle: 'Clases grupales en el parque y trekking con Naturaventura.', foto: '' },
+    { fecha: null, cuando: 'Fin de año', tipo: 'Fiesta', titulo: 'Natura Fest', detalle: 'La fiesta de fin de año del gym.', foto: '' },
+  ],
+
+  // Cinta de logos al final de la página. `logo` = ruta al PNG/JPG (carpeta
+  // recursos/alianzas/); vacío = se muestra el nombre. Los logos los junta Yani.
+  alianzas: [
+    { nombre: 'Powerade', logo: '' },
+    { nombre: 'Across Sport Nutrition', logo: '' },
+    { nombre: 'Naranja X', logo: '' },
+    { nombre: 'Sancor Seguros', logo: '' },
+    { nombre: 'Prevención Salud', logo: '' },
+    { nombre: 'AGEC', logo: '' },
+    { nombre: 'La Urumpta Hotel & Spa', logo: '' },
+    { nombre: 'Naturaventura', logo: '' },
+  ],
 
   // Beneficios: lo que el socio recibe además de entrenar. Fuente: historias de
   // Instagram del gym (carpeta Beneficios/) y el flyer de planes. Para agregar uno
@@ -71,8 +132,9 @@ window.CONTENIDO = {
     { tipo: 'plan', marca: null, titulo: '15 % en estética', detalle: 'En la primera y segunda sesión. Con Gold, 25 %.', desde: 'premium' },
     { tipo: 'plan', marca: null, titulo: '5 % en el bar', detalle: 'Con Gold, 10 %.', desde: 'premium' },
     { tipo: 'plan', marca: null, titulo: 'Congelá hasta 30 días por año', detalle: 'Te vas de viaje y el plan te espera.', desde: 'gold' },
-    { tipo: 'convenio', marca: 'Sancor Seguros · Prevención Salud', titulo: 'Convenio para afiliados', detalle: 'Consultá el descuento en el mostrador con tu credencial.', desde: null },
-    { tipo: 'convenio', marca: 'AGEC', titulo: 'Convenio gremial', detalle: 'Para afiliados al gremio de empleados de comercio. Consultá en el mostrador.', desde: null },
+    { tipo: 'convenio', marca: 'Sancor Seguros · Prevención Salud', titulo: 'Obras sociales', detalle: 'Descuento para afiliados. Consultá con tu credencial.', desde: null },
+    { tipo: 'convenio', marca: 'AGEC', titulo: 'Gremios', detalle: 'Para afiliados al gremio de empleados de comercio.', desde: null },
+    { tipo: 'convenio', marca: null, titulo: 'Universidades', detalle: 'Convenios para estudiantes y docentes. Preguntá cuál aplica a tu facultad.', desde: null },
   ],
 
   // Cómo se paga. Lo que está vacío lo completa el gym (ver sitio/README.md):

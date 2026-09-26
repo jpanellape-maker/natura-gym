@@ -86,7 +86,7 @@ window.API = (() => {
       const d = D.cargar();
       if (!nombre || !telefono || !clave) throw new Error('Faltan nombre, teléfono y clave.');
       if (String(clave).length < 4) throw new Error('La clave tiene que tener al menos 4 caracteres.');
-      if (d.personas.some(p => p.telefono && p.telefono.replace(/\D/g, '') === telefono.replace(/\D/g, ''))) throw new Error('Ya hay una cuenta con ese teléfono. Iniciá sesión.');
+      if (d.personas.some(p => p.telefono && p.telefono.replace(/\D/g, '') === telefono.replace(/\D/g, ''))) throw new Error('Ese teléfono ya está anotado en el gym. Escribinos por WhatsApp y lo resolvemos.');
       const p = { id: 'demo-p' + D.siguiente('persona'), nombre, telefono, mail: mail || null, rol: 'socio', activo: true, fecha_alta: hoyIso(), debe_cambiar_clave: false, origen: 'web', clave: String(clave) };   // la clave sólo se guarda en la demo
       d.personas.push(p);
       d.solicitudes.push({ id: D.siguiente('solicitud'), persona_id: p.id, plan_id, periodo, medio, importe, estado: 'pendiente', creado_en: new Date().toISOString() });

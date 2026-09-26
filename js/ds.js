@@ -54,6 +54,8 @@ const I={
   pesa:'<path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/>',
   fuego:'<path d="M12 22c4 0 7-3 7-7 0-3-2-5-3-7-1 2-2 3-3 3 0-3-1-6-3-8 0 4-5 6-5 12 0 4 3 7 7 7z"/>',
   menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
+  pausa:'<path d="M9 5v14M15 5v14"/>',
+  play:'<path d="M8 5l11 7-11 7z"/>',
   ojo:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
   candado:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/>',
   mapa:'<path d="M12 22s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>',

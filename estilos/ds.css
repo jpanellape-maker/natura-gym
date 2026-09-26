@@ -223,7 +223,7 @@ input[type=checkbox]:focus-visible{outline:2px solid var(--marca);outline-offset
 .modal-cab h3{font-size:20px;font-weight:600}
 .modal-cab .btn-icono{margin-left:auto}
 .modal-cuerpo{padding:24px;overflow:auto;display:grid;gap:var(--e4)}
-.modal-pie{display:flex;gap:var(--e2);justify-content:flex-end;padding:var(--e4) 24px;border-top:1px solid var(--borde)}
+.modal-pie{display:flex;flex-wrap:wrap;gap:var(--e2);justify-content:flex-end;padding:var(--e4) 24px;border-top:1px solid var(--borde)}
 @keyframes aparece{from{opacity:0}to{opacity:1}}
 .opciones{display:grid;gap:var(--e2)}
 .opcion{display:grid;grid-template-columns:1fr auto;gap:2px var(--e3);align-items:center;text-align:left;padding:var(--e3) var(--e4);border:1px solid var(--borde-fuerte);border-radius:var(--r);background:var(--superficie);cursor:pointer;transition:border-color var(--t-hover),background var(--t-hover)}
@@ -307,7 +307,9 @@ input[type=checkbox]:focus-visible{outline:2px solid var(--marca);outline-offset
 .celu .kpi .v{font-size:24px}
 .celu .estado{padding:var(--e6) var(--e4)}
 .ficha-cab{display:flex;align-items:center;gap:var(--e3);padding:var(--e4);background:var(--nav);color:var(--nav-texto);border-radius:var(--r);box-shadow:var(--sombra)}
-.ficha-cab .quien b{color:var(--nav-texto);font-size:16px}
+.ficha-cab .quien{min-width:0;flex:1}
+.ficha-cab .quien b{display:block;color:var(--nav-texto);font-size:16px}
+.ficha-cab .pastilla-estado{flex:none;white-space:nowrap}
 .ficha-cab .quien span{color:var(--nav-texto-2)}
 .ficha-cab .avatar{background:var(--nav-velo);color:var(--nav-texto)}
 .acciones-grandes{display:grid;grid-template-columns:1fr 1fr;gap:var(--e3)}

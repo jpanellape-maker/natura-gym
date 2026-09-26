@@ -9,7 +9,7 @@
 .barra .logo{width:36px;height:36px;border-radius:var(--r-pastilla);background:var(--superficie);object-fit:cover;flex:none}
 .barra .nombre{font-weight:600;font-size:16px;white-space:nowrap}
 .barra nav{margin-left:auto;display:flex;align-items:stretch;align-self:stretch}
-.barra nav a.parada{position:relative;padding:0 var(--e4);display:inline-flex;align-items:center;font-size:14px;color:var(--nav-texto-2);text-decoration:none;transition:color var(--t-hover);--avance:0}
+.barra nav a.parada{position:relative;padding:0 var(--e3);white-space:nowrap;display:inline-flex;align-items:center;font-size:14px;color:var(--nav-texto-2);text-decoration:none;transition:color var(--t-hover);--avance:0}
 .barra nav a.parada::before,.barra nav a.parada::after{content:"";position:absolute;left:var(--e2);right:var(--e2);bottom:0;height:2px;border-radius:var(--r-pastilla)}
 .barra nav a.parada::before{background:var(--nav-velo)}
 .barra nav a.parada::after{background:var(--marca);transform:scaleX(var(--avance));transform-origin:left;transition:transform var(--t-hover) linear}
@@ -22,10 +22,11 @@
 .barra nav .cuenta-btns .btn-fantasma{color:var(--nav-texto-2)}
 .barra nav .cuenta-btns .btn-fantasma:hover{background:var(--nav-velo);color:var(--nav-texto)}
 .barra .menu{display:none}
-.barra .puntos{display:none;gap:var(--e1);margin-left:auto;align-items:center}
-.barra .puntos i{position:relative;width:18px;height:2px;border-radius:var(--r-pastilla);background:var(--nav-velo);overflow:hidden;--avance:0}
+.barra .puntos{display:none;gap:var(--e1);margin-left:auto;align-items:center;min-width:0}
+@media(max-width:560px){.barra-int{padding:0 var(--e4)}}
+.barra .puntos i{position:relative;flex:0 1 18px;min-width:6px;height:2px;border-radius:var(--r-pastilla);background:var(--nav-velo);overflow:hidden;--avance:0}
 .barra .puntos i::after{content:"";position:absolute;inset:0;background:var(--marca);transform:scaleX(var(--avance));transform-origin:left;transition:transform var(--t-hover) linear}
-@media(max-width:860px){
+@media(max-width:1100px){
   .barra nav{position:absolute;left:0;right:0;top:var(--alto-cab);background:var(--nav);flex-direction:column;align-items:stretch;padding:var(--e2) var(--e4) var(--e4);gap:var(--e1);border-bottom:1px solid var(--nav-velo)}
   .barra nav[hidden]{display:none}
   .barra nav a.parada{height:44px;padding:0 var(--e3);border-radius:var(--r-chico)}
@@ -86,9 +87,22 @@ main{display:grid}
 /* ---- parada 1: la sala ---- */
 .sala{padding:var(--e12) 0}
 .sala .int{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--e8);align-items:center}
-.sala .fotos{display:grid;grid-template-columns:1fr 1fr;gap:var(--e3)}
-.sala .fotos .foto:first-child{grid-column:1/-1;aspect-ratio:16/9}
-.sala .fotos .foto{aspect-ratio:4/3;min-height:0}
+/* el carrusel: las fotos se funden una en otra; abajo, un tramo de línea por foto
+   que se llena mientras está a la vista (la misma idea que la barra) */
+.carrusel{display:grid;gap:var(--e3);min-width:0}
+.diapos{display:grid;border-radius:var(--r);box-shadow:var(--sombra);overflow:hidden}
+.diapo{grid-area:1/1;aspect-ratio:4/3;min-height:0;box-shadow:none;opacity:0;visibility:hidden;transition:opacity var(--t-entrada),visibility 0s var(--t-entrada)}
+.diapo.activa{opacity:1;visibility:visible;transition:opacity var(--t-entrada)}
+.carrusel-pie{display:flex;align-items:center;gap:var(--e3)}
+.tramos{flex:1;display:flex;gap:var(--e1)}
+.tramos button{flex:1;height:24px;padding:0;border:0;background:transparent;cursor:pointer;display:grid;align-items:center}
+.tramos button::before{content:"";grid-area:1/1;height:2px;border-radius:var(--r-pastilla);background:var(--borde)}
+.tramos i{grid-area:1/1;height:2px;border-radius:var(--r-pastilla);background:var(--marca);transform:scaleX(0);transform-origin:left}
+.tramos button:hover::before{background:var(--borde-fuerte)}
+.tramos button:focus-visible{outline:2px solid var(--marca);outline-offset:2px;border-radius:var(--r-chico)}
+.carrusel-pie .btn-icono{width:32px;height:32px;flex:none}
+.carrusel-pie .btn-icono .ic{width:16px;height:16px}
+@media(prefers-reduced-motion:reduce){.diapo,.diapo.activa{transition:none}}
 @media(max-width:860px){.sala{padding:var(--e8) 0}.sala .int{grid-template-columns:1fr;gap:var(--e6)}}
 
 /* ---- parada 2: una clase ---- */
@@ -129,9 +143,25 @@ main{display:grid}
 .equipo small{display:block;color:var(--texto-2);font-size:13px;margin-top:2px}
 @media(max-width:860px){.profes{padding:var(--e8) 0}.equipo{grid-template-columns:repeat(2,1fr);margin-top:var(--e6)}}
 
+/* ---- parada: el centro integral (kinesiología, nutrición, estética) ----
+   Tres áreas en columnas, foto arriba y un solo enlace para pedir turno o consultar. */
+.integral{padding:var(--e12) 0;background:var(--superficie);border-top:1px solid var(--borde);border-bottom:1px solid var(--borde)}
+.areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--e6);margin-top:var(--e8)}
+.area{display:grid;grid-template-rows:auto 1fr auto;gap:var(--e3);min-width:0}
+.area .foto{aspect-ratio:4/3;min-height:0}
+.area h3{font-size:20px;font-weight:600}
+.area p{color:var(--texto-2);font-size:15px;margin-top:var(--e1)}
+.area .quienes{color:var(--texto);font-size:14px;font-weight:600;margin-top:var(--e2)}
+.enlace{display:inline-flex;align-items:center;gap:var(--e1);color:var(--marca);font-size:14px;font-weight:600;text-decoration:none;justify-self:start}
+.enlace .ic{width:16px;height:16px;transition:transform var(--t-hover)}
+.enlace:hover .ic{transform:translateX(3px)}
+@media(max-width:860px){.integral{padding:var(--e8) 0}.areas{grid-template-columns:1fr;gap:var(--e8);margin-top:var(--e6)}.area .foto{aspect-ratio:16/9}}
+
 /* ---- parada 4: el mostrador (planes) ---- */
+/* Las paradas alternan el fondo: integral claro · beneficios oscuro · mostrador claro · comunidad oscuro */
 .mostrador{padding:var(--e12) 0;background:var(--superficie);border-top:1px solid var(--borde);border-bottom:1px solid var(--borde)}
 .mostrador .cab{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--e6);align-items:end}
+.planes-ctl[hidden]{display:none}
 .planes-ctl{display:flex;gap:var(--e4);align-items:center;flex-wrap:wrap}
 .seg{display:inline-flex;background:var(--superficie-3);border-radius:var(--r-pastilla);padding:3px;gap:2px}
 .seg button{height:34px;padding:0 var(--e4);border:0;border-radius:var(--r-pastilla);background:transparent;font-size:13px;font-weight:600;color:var(--texto-2);cursor:pointer;transition:background var(--t-hover),color var(--t-hover)}
@@ -140,7 +170,8 @@ main{display:grid}
 .check{display:inline-flex;gap:var(--e2);align-items:center;font-size:14px;color:var(--texto-2);cursor:pointer}
 
 .planes{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--e4);margin-top:var(--e8)}
-.plan{background:var(--fondo);border-radius:var(--r);box-shadow:var(--sombra);padding:var(--e6);display:flex;flex-direction:column;gap:var(--e4);position:relative;min-width:0}
+.plan{background:var(--superficie);border-radius:var(--r);box-shadow:var(--sombra);padding:var(--e6);display:flex;flex-direction:column;gap:var(--e4);position:relative;min-width:0}
+.mostrador .plan{background:var(--fondo)}
 .plan.elegido{box-shadow:0 0 0 2px var(--marca),var(--sombra)}
 .plan .etq{position:absolute;top:-12px;left:var(--e6);margin:0;background:var(--marca);color:var(--sobre-marca);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:var(--e1) 10px;border-radius:var(--r-pastilla)}
 .plan h3{font-size:20px;font-weight:600}
@@ -180,6 +211,40 @@ main{display:grid}
 .grupo-b dt{font-weight:600;font-size:15px;display:flex;gap:var(--e2);align-items:center;flex-wrap:wrap}
 .grupo-b dd{margin:0;font-size:14px;color:var(--texto-2)}
 .grupo-b dd b{color:var(--texto);font-weight:600}
+/* ---- parada: la comunidad ----
+   Como noticias: lo próximo con fecha, grande y con su flyer; lo que se repite, en lista. */
+.comunidad{padding:var(--e12) 0}
+.novedades{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--e8);margin-top:var(--e8);align-items:start}
+.novedades:has(.proximas[hidden]){grid-template-columns:minmax(0,1fr)}
+.proximas{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--e6)}
+.proximas[hidden]{display:none}
+.nov{display:grid;gap:var(--e4);align-content:start;min-width:0}
+.nov .foto{aspect-ratio:4/5;min-height:0}
+.nov .cuando{display:block;color:var(--marca);font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.nov h3{font-size:clamp(20px,2vw,26px);font-weight:700;line-height:1.1;letter-spacing:-.02em;margin-top:var(--e2)}
+.nov p{color:var(--texto-2);font-size:15px;margin:var(--e2) 0 var(--e4)}
+.siempre dt .badge{font-weight:600}
+@media(max-width:860px){.comunidad{padding:var(--e8) 0}.novedades{grid-template-columns:1fr;margin-top:var(--e6)}.nov{grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:center}}
+
+/* ---- alianzas: cinta de logos al pie ----
+   Corre sola hacia la izquierda; la lista va dos veces para que el corte no se vea.
+   Con movimiento reducido queda quieta y se acomoda en renglones. */
+.alianzas{padding:var(--e8) 0;overflow:hidden}
+.alianzas h2{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--texto-3)}
+.cinta{margin-top:var(--e4);mask-image:linear-gradient(90deg,transparent,var(--texto) 8%,var(--texto) 92%,transparent)}
+.cinta-pista{display:flex;width:max-content;animation:cinta 40s linear infinite}
+.cinta:hover .cinta-pista{animation-play-state:paused}
+.cinta-pista>div{display:flex;align-items:center;gap:var(--e12);padding-right:var(--e12)}
+.marca-a{display:inline-flex;align-items:center;height:48px;font-size:18px;font-weight:700;letter-spacing:-.01em;color:var(--texto-2);white-space:nowrap}
+.marca-a img{height:40px;width:auto;max-width:160px;object-fit:contain}
+@keyframes cinta{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){
+  .cinta{mask-image:none}
+  .cinta-pista{animation:none;width:auto;max-width:1180px;margin:0 auto;padding:0 var(--e6)}
+  .cinta-pista>div{flex-wrap:wrap;gap:var(--e3) var(--e8);padding:0}
+  .cinta-pista>div[aria-hidden]{display:none}
+}
+
 @media(max-width:860px){.beneficios{padding:var(--e8) 0}.beneficios .dias{grid-template-columns:1fr;margin-top:var(--e6)}.dia-b{min-height:0;padding-top:var(--e12)}.beneficios-grupos{grid-template-columns:1fr;gap:var(--e6)}}
 
 /* ---- páginas de cuenta: registro y perfil ----
@@ -276,7 +341,7 @@ main{display:grid}
 }
 
 /* ---- parada 5: dónde ---- */
-.donde{padding:var(--e12) 0}
+.donde{padding:var(--e12) 0;background:var(--superficie);border-top:1px solid var(--borde);border-bottom:1px solid var(--borde)}
 .donde .int{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--e8);align-items:start}
 .donde .foto{aspect-ratio:16/10;min-height:0;cursor:pointer}
 .donde dl{margin:var(--e6) 0 0;display:grid;grid-template-columns:auto 1fr;gap:var(--e3) var(--e4);font-size:15px}

@@ -20,6 +20,11 @@ window.PANEL = (() => {
     const conVivo = !!cfg.vivo;
     // Nombre fijo de la sección para la barra (el título puede depender de la subruta).
     const nombre = (k) => { const s = cfg.secciones[k]; return s.nombre || (typeof s.t === 'string' ? s.t : k); };
+    // En el celular, lo que no entra en las pestañas va a «Más» (una lista de secciones).
+    const restantes = cfg.grupos.flatMap(g => g.secciones).filter(k => !cfg.pestanas.includes(k));
+    // El admin que entra al panel de otro rol tiene que poder volver al suyo (se suma al saber quién es).
+    let volverAdmin = false;
+    const enlaceAdmin = () => `<a href="../admin/index.html" title="Administración">${ic('dueno')}<span>Administración</span>${CELULAR() ? ic('chev') : ''}</a>`;
     app.className = 'app' + (conVivo ? ' partido' : '');
     app.innerHTML = `
       <nav class="nav" aria-label="Secciones">
@@ -46,6 +51,7 @@ window.PANEL = (() => {
       <nav class="pestanas" id="pestanas" aria-label="Secciones">
         ${conVivo ? `<a href="#ahora" data-k="ahora">${ic(cfg.vivo.ic || 'reloj')}${cfg.vivo.pestana || 'Ahora'}</a>` : ''}
         ${cfg.pestanas.map(k => `<a href="#${k}" data-k="${k}">${ic(cfg.secciones[k].ic)}${nombre(k)}</a>`).join('')}
+        ${restantes.length ? `<a href="#mas" data-k="mas">${ic('menu')}Más</a>` : ''}
       </nav>`;
 
     $('#btn-tema').onclick = alternarTema;
@@ -61,6 +67,7 @@ window.PANEL = (() => {
     function claveActual() {
       const k = (location.hash || '').slice(1).split('/')[0];
       if (k === 'ahora' && conVivo) return 'ahora';
+      if (k === 'mas' && (restantes.length || volverAdmin)) return 'mas';
       return cfg.secciones[k] ? k : cfg.pestanas[0];
     }
     function pintar() {
@@ -68,7 +75,16 @@ window.PANEL = (() => {
       const k = claveActual();
       const sub = (location.hash || '').slice(1).split('/').slice(1);
       document.body.dataset.sec = k;
-      $$('.nav a, .pestanas a').forEach(a => { if (a.dataset.k === k) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+      const kPestana = restantes.includes(k) ? 'mas' : k;
+      $$('.nav a').forEach(a => { if (a.dataset.k === k) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+      $$('.pestanas a').forEach(a => { if (a.dataset.k === kPestana) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+      if (k === 'mas') {
+        $('#contenido').classList.add('enfocada');
+        $('#titulo').textContent = 'Más'; $('#desc').textContent = ''; $('#acciones').innerHTML = ''; $('#btn-atras').hidden = true;
+        $('#cuerpo').innerHTML = cfg.grupos.map(g => { const ks = g.secciones.filter(x => restantes.includes(x)); return ks.length ? `<div class="panel"><div class="panel-cab"><h3>${g.rotulo}</h3></div><div class="lista-tocable">${ks.map(x => `<a href="#${x}">${ic(cfg.secciones[x].ic)}<span>${nombre(x)}</span>${ic('chev')}</a>`).join('')}</div></div>` : ''; }).join('')
+          + (volverAdmin ? `<div class="panel"><div class="panel-cab"><h3>Paneles</h3></div><div class="lista-tocable">${enlaceAdmin()}</div></div>` : '');
+        return;
+      }
       if (k === 'ahora') {
         $('#contenido').classList.remove('enfocada');
         $('#titulo').textContent = cfg.vivo.t; $('#desc').textContent = fechaLarga(new Date()); $('#acciones').innerHTML = '';
@@ -81,8 +97,10 @@ window.PANEL = (() => {
       $('#titulo').textContent = typeof s.t === 'function' ? s.t(ctx, sub) : s.t;
       $('#desc').textContent = typeof s.d === 'function' ? s.d(ctx, sub) : (s.d || '');
       $('#acciones').innerHTML = s.accion ? s.accion(ctx, sub) : '';
-      $('#btn-atras').hidden = !sub.length;
-      $('#btn-atras').onclick = () => ctx.ir(k);
+      // Atrás: de una subruta a su sección; en el celular, de una sección de «Más» a la lista.
+      const aMas = !sub.length && CELULAR() && restantes.includes(k);
+      $('#btn-atras').hidden = !sub.length && !aMas;
+      $('#btn-atras').onclick = () => ctx.ir(aMas ? 'mas' : k);
       const cuerpo = $('#cuerpo');
       try { cuerpo.innerHTML = s.h(ctx, sub); s.montar && s.montar(ctx, cuerpo, sub); }
       catch (e) { console.error(e); cuerpo.innerHTML = `<div class="panel">${estadoError('No se pudo mostrar esta sección', e.message, '<button class="btn btn-secundario" type="button" onclick="location.reload()">Volver a cargar</button>')}</div>`; }
@@ -134,6 +152,11 @@ window.PANEL = (() => {
     API.exigir(cfg.roles).then(async p => {
       if (!p) return;
       ctx.yo = p;
+      if (p.rol === 'admin' && cfg.roles[0] !== 'admin') {
+        volverAdmin = true;
+        $('.nav-pie').insertAdjacentHTML('beforebegin', `<div class="nav-grupo"><div class="rotulo">Paneles</div>${enlaceAdmin()}</div>`);
+        if (!$('.pestanas a[data-k="mas"]')) $('#pestanas').insertAdjacentHTML('beforeend', `<a href="#mas" data-k="mas">${ic('menu')}Más</a>`);
+      }
       $('#yo').innerHTML = personaHtml({ ini: Q.ini(p.nombre), n: p.nombre }, API.rotuloRol(p.rol));
       $('#cuerpo').innerHTML = `<div class="panel">${esqueleto(5)}</div>`;
       app.hidden = false;
@@ -141,14 +164,14 @@ window.PANEL = (() => {
       catch (e) { $('#cuerpo').innerHTML = `<div class="panel">${estadoError('No se pudieron traer los datos', e.message, '<button class="btn btn-secundario" type="button" onclick="location.reload()">Reintentar</button>')}</div>`; return; }
       cfg.alEntrar && cfg.alEntrar(ctx);
       // En compu, «#ahora» no es una sección: la columna ya está a la vista.
-      if (!CELULAR() && (location.hash || '').slice(1) === 'ahora') location.replace('#' + cfg.pestanas[0]);
+      if (!CELULAR() && ['ahora', 'mas'].includes((location.hash || '').slice(1))) location.replace('#' + cfg.pestanas[0]);
       pintar();
     });
     return ctx;
   }
 
   // Al pasar de celular a compu con «#ahora» abierto, se vuelve a la primera sección.
-  matchMedia('(max-width: 760px)').addEventListener('change', e => { if (!e.matches && (location.hash || '').slice(1) === 'ahora') location.replace('#' + ($('.pestanas a:nth-child(2)')?.dataset.k || 'hoy')); });
+  matchMedia('(max-width: 760px)').addEventListener('change', e => { if (!e.matches && ['ahora', 'mas'].includes((location.hash || '').slice(1))) location.replace('#' + ($('.pestanas a:nth-child(2)')?.dataset.k || 'hoy')); });
 
   return { montar, CELULAR };
 })();
