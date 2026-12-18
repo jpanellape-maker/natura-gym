@@ -96,7 +96,9 @@
   <div class="int">
     <h2>Quién te va a recibir</h2>
     <p class="dice">Para que el primer día ya sepas a quién buscar. Cada uno arma rutinas y da clases; el que te recibe te presenta al resto.</p>
-    <div class="equipo" id="equipo"></div>
+  </div>
+  <div class="equipo-cinta" id="equipo-cinta" role="region" aria-label="El equipo. Se puede deslizar de costado." tabindex="0"><div class="equipo" id="equipo"></div></div>
+  <div class="int">
     <a class="siguiente" href="#integral">Siguiente parada: <b>el centro integral</b> <i data-ic="chev"></i></a>
   </div>
 </section>
@@ -155,7 +157,7 @@
 
 <section id="donde" class="parada-sec donde">
   <div class="int">
-    <div class="foto" id="mapa" role="link" tabindex="0" aria-label="Abrir la ubicación en Google Maps"></div>
+    <div class="foto mapa" id="mapa"></div>
     <div>
       <h2>Cómo llegar</h2>
       <p class="dice" id="direccion"></p>
@@ -261,8 +263,47 @@ reels.addEventListener('scroll',reelsEstado,{passive:true});
 addEventListener('resize',reelsEstado);
 reelsEstado();
 
-/* ---- profes ---- */
-$('#equipo').innerHTML=C.profes.map(p=>`<div class="p"><div class="foto">${p.foto?`<img src="${p.foto}" alt="" loading="lazy">`:`<i aria-hidden="true">${p.ini}</i>${marcador('Foto con la remera del gym')}`}</div><div><b>${p.nombre}</b>${p.que?`<small>${p.que}</small>`:''}${p.horas?`<small class="horas">${p.horas}</small>`:''}</div></div>`).join('');
+/* ---- profes: una fila que corre sola, como la cinta de alianzas ----
+   Va dos veces seguidas para que la vuelta no se note (la copia no se lee ni se
+   enfoca). Se frena con el mouse encima, con el foco adentro o mientras alguien la
+   mueve a mano (ruedita, trackpad, arrastrando o con el dedo) y sigue sola un rato
+   después. Con movimiento reducido no corre: queda una fila que se desliza a mano. */
+{
+  const tarjetas=C.profes.map(p=>`<div class="p"><div class="foto">${p.foto?`<img src="${p.foto}" alt="" loading="lazy">`:`<i aria-hidden="true">${p.ini}</i>${marcador('Foto con la remera del gym')}`}</div><div><b>${p.nombre}</b>${p.que?`<small>${p.que}</small>`:''}${p.horas?`<small class="horas">${p.horas}</small>`:''}</div></div>`).join('');
+  const cinta=$('#equipo-cinta'),pista=$('#equipo');
+  pista.innerHTML=`<div class="equipo-grupo">${tarjetas}</div><div class="equipo-grupo" aria-hidden="true" inert>${tarjetas}</div>`;
+  const quieto=matchMedia('(prefers-reduced-motion:reduce)');
+  const VEL=28;                       // px por segundo
+  let pos=0,antes=0,encima=false,manoHasta=0,puesto=-1;
+  const mitad=()=>{const g=pista.children;return g[1].offsetLeft-g[0].offsetLeft;};
+  const aMano=()=>{manoHasta=performance.now()+2500;};
+  cinta.addEventListener('mouseenter',()=>{encima=true;});
+  cinta.addEventListener('mouseleave',()=>{encima=false;});
+  cinta.addEventListener('focusin',()=>{encima=true;});
+  cinta.addEventListener('focusout',()=>{encima=false;});
+  ['wheel','touchstart','keydown'].forEach(ev=>cinta.addEventListener(ev,aMano,{passive:true}));
+  /* arrastrar con el mouse (con el dedo ya lo hace el navegador) */
+  let arr=null;
+  cinta.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0||e.offsetY>cinta.clientHeight)return;   // sobre la barra de desplazamiento no se arrastra
+  arr={x:e.clientX,s:cinta.scrollLeft,movio:false};});
+  addEventListener('pointermove',e=>{if(!arr)return;const dx=e.clientX-arr.x;if(Math.abs(dx)>4){arr.movio=true;cinta.classList.add('arrastrando');}if(arr.movio){cinta.scrollLeft=arr.s-dx;aMano();}});
+  addEventListener('pointerup',()=>{if(!arr)return;const m=arr.movio;arr=null;cinta.classList.remove('arrastrando');if(m)cinta.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();},{capture:true,once:true});});
+  cinta.addEventListener('dragstart',e=>e.preventDefault());
+  /* cualquier movimiento que no hizo la animación (barra, teclado, lector) cuenta como a mano */
+  cinta.addEventListener('scroll',()=>{if(Math.abs(cinta.scrollLeft-puesto)>1){pos=cinta.scrollLeft;aMano();}},{passive:true});
+  function paso(t){
+    const dt=Math.min(t-(antes||t),64);antes=t;
+    const corre=!quieto.matches&&!encima&&!cinta.matches(':hover')&&!arr&&t>manoHasta&&!document.hidden;
+    if(!corre){pos=cinta.scrollLeft;puesto=pos;}
+    else{
+      pos+=VEL*dt/1000;
+      const m=mitad();if(m>0&&pos>=m)pos-=m;
+      cinta.scrollLeft=pos;puesto=cinta.scrollLeft;
+    }
+    requestAnimationFrame(paso);
+  }
+  requestAnimationFrame(paso);
+}
 
 /* ---- centro integral ---- */
 $('#areas').innerHTML=C.integral.map(a=>{
@@ -328,13 +369,11 @@ $('#proximas').hidden=!proximas.length;
 $('#siempre').innerHTML=C.novedades.filter(n=>!n.fecha).map(n=>`<div><dt>${n.titulo}<span class="badge">${n.cuando}</span></dt><dd>${n.detalle}</dd></div>`).join('');
 
 /* ---- dónde ---- */
-$('#mapa').innerHTML=marcador('Mapa · abrir en Google Maps','mapa');
+$('#mapa').innerHTML=`<iframe src="${C.gym.mapaEmbed}" title="Mapa: Natura Gym en ${C.gym.direccion}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>`;
 $('#direccion').innerHTML=`<b>${C.gym.direccion}</b>. ${C.gym.horario}.`;
 $('#contacto-datos').innerHTML=`<dt>WhatsApp</dt><dd>${C.gym.whatsappTexto}</dd><dt>Instagram</dt><dd>@${C.gym.instagram}</dd><dt>Kinesiología</dt><dd>${C.kinesiologia.telefono}</dd>`;
 $('#btn-wa').href=wa(INFO);
 $('#btn-ig').href=`https://instagram.com/${C.gym.instagram}`;
-const abrirMapa=()=>window.open(C.gym.mapa,'_blank','noopener');
-$('#mapa').onclick=abrirMapa;$('#mapa').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();abrirMapa();}};
 
 /* ---- alianzas: la cinta corre sola; va dos veces seguidas para que no tenga corte ---- */
 /* Todos los logos con el mismo peso: misma superficie, no misma altura (un logo

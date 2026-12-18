@@ -1,4 +1,4 @@
-/* Librería de componentes del prototipo: iconos, formatos, toast, modal, QR, muñeco. */
+/* Librería de componentes del sitio: iconos, formatos, toast, modal, QR, muñeco. */
 window.DS=(()=>{
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const ARS=n=>'$'+n.toLocaleString('es-AR');
@@ -10,6 +10,9 @@ const fechaLarga=f=>`${DIAS[f.getDay()]} ${f.getDate()} de ${MESES[f.getMonth()]
 const fechaCorta=f=>`${String(f.getDate()).padStart(2,'0')}/${String(f.getMonth()+1).padStart(2,'0')}`;
 const fechaAnio=f=>`${fechaCorta(f)}/${f.getFullYear()}`;
 const hace=n=>n===0?'hoy':n===1?'ayer':`hace ${n} días`;
+
+/* Todo dato que viene de la base o del usuario y termina en innerHTML pasa por acá. */
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* Un solo set de iconos: trazo 2, extremos redondeados, grilla 24. */
 const I={
@@ -70,17 +73,17 @@ function alternarTema(){const oscuro=matchMedia('(prefers-color-scheme:dark)').m
 
 /* toast */
 function toast(txt,icono='ok'){let c=$('.toasts');if(!c){c=document.createElement('div');c.className='toasts';document.body.appendChild(c);}
-  const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.innerHTML=ic(icono)+'<span>'+txt+'</span>';c.appendChild(t);
+  const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.innerHTML=ic(icono)+'<span>'+esc(txt)+'</span>';c.appendChild(t);
   setTimeout(()=>{t.style.transition='opacity 180ms';t.style.opacity='0';setTimeout(()=>t.remove(),200);},2600);}
 
 /* modal */
 function modal({titulo,cuerpo,pie='',alCerrar}){
   const f=document.createElement('div');f.className='modal-fondo';
-  f.innerHTML=`<div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-t"><div class="modal-cab"><h3 id="modal-t">${titulo}</h3><button type="button" class="btn-icono" data-cerrar aria-label="Cerrar">${ic('cerrar')}</button></div><div class="modal-cuerpo">${cuerpo}</div>${pie?`<div class="modal-pie">${pie}</div>`:''}</div>`;
-  const cerrar=()=>{f.remove();document.removeEventListener('keydown',esc);alCerrar&&alCerrar();};
-  const esc=e=>{if(e.key==='Escape')cerrar();};
+  f.innerHTML=`<div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-t"><div class="modal-cab"><h3 id="modal-t">${esc(titulo)}</h3><button type="button" class="btn-icono" data-cerrar aria-label="Cerrar">${ic('cerrar')}</button></div><div class="modal-cuerpo">${cuerpo}</div>${pie?`<div class="modal-pie">${pie}</div>`:''}</div>`;
+  const cerrar=()=>{f.remove();document.removeEventListener('keydown',alTeclear);alCerrar&&alCerrar();};
+  const alTeclear=e=>{if(e.key==='Escape')cerrar();};
   f.addEventListener('click',e=>{if(e.target===f||e.target.closest('[data-cerrar]'))cerrar();});
-  document.addEventListener('keydown',esc);document.body.appendChild(f);
+  document.addEventListener('keydown',alTeclear);document.body.appendChild(f);
   const primero=f.querySelector('input,select,button:not([data-cerrar])');primero&&primero.focus();
   return {el:f,cerrar};
 }
@@ -132,12 +135,12 @@ function badgeCuota(s){
   if(s.estado==='por-vencer')return `<span class="badge alerta">Vence en ${s.diasVence} días</span>`;
   return `<span class="badge ok">Al día</span>`;
 }
-const avatar=(s,cls='')=>`<span class="avatar ${cls}" aria-hidden="true">${s.ini}</span>`;
-const persona=(s,sub)=>`<div class="persona">${avatar(s)}<div class="quien"><b>${s.n}</b><span>${sub||''}</span></div></div>`;
+const avatar=(s,cls='')=>`<span class="avatar ${cls}" aria-hidden="true">${esc(s.ini)}</span>`;
+const persona=(s,sub)=>`<div class="persona">${avatar(s)}<div class="quien"><b>${esc(s.n)}</b><span>${esc(sub)}</span></div></div>`;
 
 /* estados vacíos / error */
-const vacio=(titulo,txt,accion='')=>`<div class="estado">${ic('info')}<b>${titulo}</b><span>${txt}</span>${accion}</div>`;
-const estadoError=(que,como,accion='')=>`<div class="estado error">${ic('alerta')}<b>${que}</b><span>${como}</span>${accion}</div>`;
+const vacio=(titulo,txt,accion='')=>`<div class="estado">${ic('info')}<b>${esc(titulo)}</b><span>${esc(txt)}</span>${accion}</div>`;
+const estadoError=(que,como,accion='')=>`<div class="estado error">${ic('alerta')}<b>${esc(que)}</b><span>${esc(como)}</span>${accion}</div>`;
 const esqueleto=(n=4)=>`<div class="esqueleto" aria-busy="true" aria-label="Cargando">${'<i></i>'.repeat(n)}</div>`;
 
 /* tabla con orden por encabezado (flecha visible en todas las columnas) */
@@ -148,7 +151,7 @@ function tabla({cols,filas,render,clave,vacioTxt,alClic,pagina=10}){
     const tot=datos.length,pags=Math.max(1,Math.ceil(tot/pagina));pag=Math.min(pag,pags-1);
     const visibles=datos.slice(pag*pagina,(pag+1)*pagina);
     const th=cols.map(c=>`<th class="${c.der?'der ':''}${c.p?'p'+c.p:''} ${c.k?'ordenable':''}" data-k="${c.k||''}" ${orden.k===c.k&&c.k?`aria-sort="${orden.dir>0?'ascending':'descending'}"`:''}>${c.t}${c.k?'<span class="flecha">▲</span>':''}</th>`).join('');
-    const tb=visibles.length?visibles.map(f=>`<tr class="fila" data-id="${clave(f)}">${render(f).map((cel,i)=>`<td class="${cols[i].der?'der ':''}${cols[i].p?'p'+cols[i].p:''}">${cel}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${cols.length}">${vacioTxt||vacio('Nada por acá','No hay filas que coincidan con el filtro.')}</td></tr>`;
+    const tb=visibles.length?visibles.map(f=>`<tr class="fila" data-id="${esc(clave(f))}">${render(f).map((cel,i)=>`<td class="${cols[i].der?'der ':''}${cols[i].p?'p'+cols[i].p:''}">${cel}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${cols.length}">${vacioTxt||vacio('Nada por acá','No hay filas que coincidan con el filtro.')}</td></tr>`;
     return `<div class="tabla-env"><table class="tabla"><thead><tr>${th}</tr></thead><tbody>${tb}</tbody></table></div>
       <div class="panel-pie"><span class="num">${tot} ${tot===1?'fila':'filas'}</span><div class="der"><button type="button" class="btn btn-fantasma btn-compacto" data-pag="-1" ${pag===0?'disabled':''}>Anterior</button><span class="num">${pag+1} de ${pags}</span><button type="button" class="btn btn-fantasma btn-compacto" data-pag="1" ${pag>=pags-1?'disabled':''}>Siguiente</button></div></div>`;
   }
@@ -160,5 +163,5 @@ function tabla({cols,filas,render,clave,vacioTxt,alClic,pagina=10}){
   return {montar,pintar,filtrar(fn){filtro=fn;pag=0;pintar();}};
 }
 
-return {$,$$,ARS,KG,DIAS,DIAS_C,MESES,fechaLarga,fechaCorta,fechaAnio,hace,ic,tema,alternarTema,toast,modal,qr,muneco,munecos,MUSC,demo,comoSeHace,badgeCuota,avatar,persona,vacio,estadoError,esqueleto,tabla};
+return {$,$$,esc,ARS,KG,DIAS,DIAS_C,MESES,fechaLarga,fechaCorta,fechaAnio,hace,ic,tema,alternarTema,toast,modal,qr,muneco,munecos,MUSC,demo,comoSeHace,badgeCuota,avatar,persona,vacio,estadoError,esqueleto,tabla};
 })();
