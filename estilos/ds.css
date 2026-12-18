@@ -17,6 +17,7 @@
   --fuente:"Segoe UI","Inter",system-ui,-apple-system,sans-serif;
   --mono:"Cascadia Code","Consolas",ui-monospace,monospace;
   --t-hover:110ms;--t-estado:180ms ease-out;--t-entrada:260ms ease-out;
+  --curva:cubic-bezier(.22,1,.36,1);--t-suave:420ms var(--curva);--t-revela:700ms var(--curva);
   --ancho-nav:236px;--alto-cab:64px;
   --qr-oscuro:#0E1419;--qr-claro:#FFFFFF;   /* un QR se lee negro sobre blanco en los dos modos */
   color-scheme:light;

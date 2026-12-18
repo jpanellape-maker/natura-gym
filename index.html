@@ -10,8 +10,8 @@
 <link rel="icon" href="recursos/logo.png">
 <!-- ?v= : versión de los archivos. Cambiarla al subir cambios, así el navegador no usa los viejos guardados. -->
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-<link rel="stylesheet" href="estilos/ds.css?v=20261218c">
-<link rel="stylesheet" href="estilos/sitio.css?v=20261218c">
+<link rel="stylesheet" href="estilos/ds.css?v=20261218d">
+<link rel="stylesheet" href="estilos/sitio.css?v=20261218d">
 <script>(function(){var t=new URLSearchParams(location.search).get('tema');document.documentElement.dataset.theme=t==='light'?'light':'dark';})();</script>
 </head>
 <body>
@@ -182,8 +182,8 @@
 <footer>Natura Gym and Fitness · Río Cuarto, Córdoba · <a id="pie-wa" href="#" target="_blank" rel="noopener">Más información</a></footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script src="js/ds.js?v=20261218c"></script>
-<script src="datos/contenido.js?v=20261218c"></script>
+<script src="js/ds.js?v=20261218d"></script>
+<script src="datos/contenido.js?v=20261218d"></script>
 <script>
 const {$,$$,ARS,ic}=DS;
 const C=CONTENIDO;
@@ -276,7 +276,7 @@ reelsEstado();
   const cinta=$('#equipo-cinta'),pista=$('#equipo');
   pista.innerHTML=`<div class="equipo-grupo">${tarjetas}</div><div class="equipo-grupo" aria-hidden="true" inert>${tarjetas}</div>`;
   const quieto=matchMedia('(prefers-reduced-motion:reduce)');
-  const VEL=28;                        // px por segundo
+  const VEL=35;                        // px por segundo
   const PAUSA_MANO=1200;               // ms quieta después de moverla a mano
   let pos=0,antes=0,manoHasta=0,puesto=-1,ritmo=0;
   const mitad=()=>{const g=pista.children;return g[1].offsetLeft-g[0].offsetLeft;};
@@ -431,6 +431,19 @@ function medir(){
   });
 }
 addEventListener('scroll',medir,{passive:true});addEventListener('resize',medir);medir();
+
+/* ---- aparición al bajar: cada bloque sube y se aclara cuando entra en pantalla.
+   Los hermanos (tarjetas de una grilla) entran escalonados. Sin movimiento, no se marca nada. */
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver' in window){
+  const sel=['.parada-sec:not(.puerta) h2','.parada-sec:not(.puerta) .dice','.reels-ctl','.planes-ctl','.carrusel','.reels','.equipo-cinta',
+    '.areas>*','.dias>*','.beneficios-grupos>*','.planes>*','.nota','.proximas>*','.siempre','#contacto-datos','.donde .acciones','.donde .mapa','.alianzas h2'];
+  const ver=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visto');ver.unobserve(e.target);}}),{rootMargin:'0px 0px -8% 0px'});
+  $$(sel.join(',')).forEach(el=>{
+    const n=[...el.parentElement.children].filter(h=>h.matches(sel.join(','))).indexOf(el);
+    el.style.setProperty('--retardo',Math.min(n,4)*80+'ms');
+    el.classList.add('revela');ver.observe(el);
+  });
+}
 
 </script>
 </body>

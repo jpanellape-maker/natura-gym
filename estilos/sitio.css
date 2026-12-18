@@ -9,11 +9,12 @@
 .barra .logo{width:auto;height:26px;flex:none}
 .barra .nombre{font-weight:600;font-size:16px;white-space:nowrap}
 .barra nav{margin-left:auto;display:flex;align-items:stretch;align-self:stretch}
-.barra nav a.parada{position:relative;padding:0 var(--e3);white-space:nowrap;display:inline-flex;align-items:center;font-size:14px;color:var(--nav-texto-2);text-decoration:none;transition:color var(--t-hover);--avance:0}
+.barra nav a.parada{position:relative;padding:0 var(--e3);white-space:nowrap;display:inline-flex;align-items:center;font-size:14px;color:var(--nav-texto-2);text-decoration:none;transition:color var(--t-suave),background var(--t-suave);--avance:0}
 .barra nav a.parada::before,.barra nav a.parada::after{content:"";position:absolute;left:var(--e2);right:var(--e2);bottom:0;height:2px;border-radius:var(--r-pastilla)}
 .barra nav a.parada::before{background:var(--nav-velo)}
-.barra nav a.parada::after{background:var(--marca);transform:scaleX(var(--avance));transform-origin:left;transition:transform var(--t-hover) linear}
+.barra nav a.parada::after{background:var(--marca);transform:scaleX(var(--avance));transform-origin:left;transition:transform var(--t-suave)}
 .barra nav a.parada:hover{color:var(--nav-texto)}
+.barra nav a.parada:hover::after{transform:scaleX(max(var(--avance),.35))}
 .barra nav a.parada[aria-current="true"]{color:var(--nav-texto);font-weight:600}
 .barra nav a.parada.pasada{color:var(--nav-texto-2)}
 .barra nav .btn{align-self:center;margin-left:var(--e4)}
@@ -25,12 +26,14 @@
 .barra .puntos{display:none;gap:var(--e1);margin-left:auto;align-items:center;min-width:0}
 @media(max-width:560px){.barra-int{padding:0 var(--e4)}}
 .barra .puntos i{position:relative;flex:0 1 18px;min-width:6px;height:2px;border-radius:var(--r-pastilla);background:var(--nav-velo);overflow:hidden;--avance:0}
-.barra .puntos i::after{content:"";position:absolute;inset:0;background:var(--marca);transform:scaleX(var(--avance));transform-origin:left;transition:transform var(--t-hover) linear}
+.barra .puntos i::after{content:"";position:absolute;inset:0;background:var(--marca);transform:scaleX(var(--avance));transform-origin:left;transition:transform var(--t-suave)}
 @media(max-width:1100px){
   .barra nav{position:absolute;left:0;right:0;top:var(--alto-cab);background:var(--nav);flex-direction:column;align-items:stretch;padding:var(--e2) var(--e4) var(--e4);gap:var(--e1);border-bottom:1px solid var(--nav-velo)}
   .barra nav[hidden]{display:none}
+  .barra nav:not([hidden]){animation:sube var(--t-estado)}
   .barra nav a.parada{height:44px;padding:0 var(--e3);border-radius:var(--r-chico)}
   .barra nav a.parada::before,.barra nav a.parada::after{left:0;right:auto;top:10px;bottom:10px;width:3px;height:auto;transform:none;transition:none}
+  .barra nav a.parada:hover::after{transform:none}
   .barra nav a.parada::before{background:transparent}
   .barra nav a.parada::after{opacity:0}
   .barra nav a.parada[aria-current="true"]{background:var(--nav-velo)}
@@ -76,7 +79,9 @@ main{display:grid}
 .puerta .acciones{animation:sube var(--t-entrada) 120ms both}
 .puerta .etq-video{position:absolute;top:var(--e6);right:var(--e6);display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:var(--r-pastilla);background:var(--nav-velo);color:var(--nav-texto-2);font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;backdrop-filter:blur(6px)}
 .siguiente{display:inline-flex;align-items:center;gap:var(--e2);color:var(--texto-2);text-decoration:none;font-size:13px;padding:var(--e2) 0;transition:color var(--t-hover)}
+.siguiente .ic{transition:transform var(--t-suave)}
 .siguiente:hover{color:var(--texto)}
+.siguiente:hover .ic{transform:translateX(4px)}
 .siguiente b{color:var(--texto);font-weight:600}
 .parada-sec:not(.puerta) .siguiente{margin-top:var(--e6)}
 .puerta .siguiente{color:var(--nav-texto-2)}.puerta .siguiente:hover{color:var(--nav-texto)}.puerta .siguiente b{color:var(--nav-texto)}
@@ -741,3 +746,18 @@ footer a:hover{color:var(--texto)}
   .panel-elastico .semana-dia{position:sticky;top:0;z-index:1;background:var(--superficie)}
   .panel-elastico .panel-pie{position:sticky;bottom:0;background:var(--superficie)}
 }
+
+/* ---- movimiento de la página ----
+   Todo con la misma curva (--curva): arranca rápido y frena suave. Con «reducir movimiento»
+   ds.css apaga transiciones y animaciones, y el JS no marca nada para aparecer. */
+@media(prefers-reduced-motion:no-preference){html:has(.parada-sec){scroll-behavior:smooth}}
+.revela{opacity:0;transform:translateY(18px);transition:opacity var(--t-revela),transform var(--t-revela);transition-delay:var(--retardo,0ms)}
+.revela.visto{opacity:1;transform:none}
+.parada-sec .foto>img{transition:transform var(--t-revela)}
+.equipo .p:hover .foto>img,.area:hover .foto>img,.reel:hover .foto>img{transform:scale(1.04)}
+.plan{transition:transform var(--t-suave)}
+.plan:hover{transform:translateY(-4px)}
+.marca-a img{transition:opacity var(--t-suave)}
+.marca-a:hover img{opacity:1}
+.parada-sec .btn,.barra .btn{transition:background var(--t-suave),border-color var(--t-suave),color var(--t-suave),transform var(--t-hover)}
+.parada-sec .btn:active,.barra .btn:active{transform:scale(.97)}
