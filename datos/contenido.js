@@ -8,9 +8,10 @@ window.CONTENIDO = {
     lema: ['Entrená con la ', 'mejor energía.'],
     bajada: 'Musculación, funcional, calistenia, cross y kinesiología en Av. Marconi 853, Río Cuarto. Desde Premium, con un profe que te guía.',
     direccion: 'Av. Marconi 853, Río Cuarto',
-    mapa: 'https://www.google.com/maps/search/?api=1&query=Av.+Marconi+853,+R%C3%ADo+Cuarto,+C%C3%B3rdoba',
-    // El mapa que se mueve, en «Cómo llegar» (Google Maps embebido, sin clave).
-    mapaEmbed: 'https://maps.google.com/maps?q=Natura+Gym,+Av.+Marconi+853,+R%C3%ADo+Cuarto,+C%C3%B3rdoba&z=16&output=embed',
+    mapa: 'https://www.google.com/maps/search/?api=1&query=Natura+gym+and+fitness,+Av.+Guillermo+Marconi+853,+R%C3%ADo+Cuarto',
+    // El mapa de «Cómo llegar»: el punto es el de la ficha del gym en Google Maps (18/12).
+    ubicacion: { lat: -33.1145988, lng: -64.3540047, zoom: 16 },
+    comoLlegar: 'https://www.google.com/maps/dir/?api=1&destination=-33.1145988,-64.3540047',
     horario: 'Lunes a viernes 6:30 a 22:00 · sábados 11:00 a 13:30',
     whatsapp: '5493585725645',
     whatsappTexto: '358 572 5645',

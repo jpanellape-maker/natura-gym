@@ -9,8 +9,9 @@
 <meta name="theme-color" content="#0F1216">
 <link rel="icon" href="recursos/logo.png">
 <!-- ?v= : versión de los archivos. Cambiarla al subir cambios, así el navegador no usa los viejos guardados. -->
-<link rel="stylesheet" href="estilos/ds.css?v=20261218b">
-<link rel="stylesheet" href="estilos/sitio.css?v=20261218b">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="estilos/ds.css?v=20261218c">
+<link rel="stylesheet" href="estilos/sitio.css?v=20261218c">
 <script>(function(){var t=new URLSearchParams(location.search).get('tema');document.documentElement.dataset.theme=t==='light'?'light':'dark';})();</script>
 </head>
 <body>
@@ -180,8 +181,9 @@
 
 <footer>Natura Gym and Fitness · Río Cuarto, Córdoba · <a id="pie-wa" href="#" target="_blank" rel="noopener">Más información</a></footer>
 
-<script src="js/ds.js?v=20261218b"></script>
-<script src="datos/contenido.js?v=20261218b"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="js/ds.js?v=20261218c"></script>
+<script src="datos/contenido.js?v=20261218c"></script>
 <script>
 const {$,$$,ARS,ic}=DS;
 const C=CONTENIDO;
@@ -274,15 +276,14 @@ reelsEstado();
   const cinta=$('#equipo-cinta'),pista=$('#equipo');
   pista.innerHTML=`<div class="equipo-grupo">${tarjetas}</div><div class="equipo-grupo" aria-hidden="true" inert>${tarjetas}</div>`;
   const quieto=matchMedia('(prefers-reduced-motion:reduce)');
-  const VEL=28;                       // px por segundo
-  let pos=0,antes=0,encima=false,manoHasta=0,puesto=-1;
+  const VEL=28;                        // px por segundo
+  const PAUSA_MANO=1200;               // ms quieta después de moverla a mano
+  let pos=0,antes=0,manoHasta=0,puesto=-1,ritmo=0;
   const mitad=()=>{const g=pista.children;return g[1].offsetLeft-g[0].offsetLeft;};
-  const aMano=()=>{manoHasta=performance.now()+2500;};
-  cinta.addEventListener('mouseenter',()=>{encima=true;});
-  cinta.addEventListener('mouseleave',()=>{encima=false;});
-  cinta.addEventListener('focusin',()=>{encima=true;});
-  cinta.addEventListener('focusout',()=>{encima=false;});
-  ['wheel','touchstart','keydown'].forEach(ev=>cinta.addEventListener(ev,aMano,{passive:true}));
+  const aMano=()=>{manoHasta=performance.now()+PAUSA_MANO;};
+  // Al sacar el mouse sigue enseguida (salvo que la estén arrastrando).
+  cinta.addEventListener('mouseleave',()=>{if(!arr)manoHasta=0;});
+  cinta.addEventListener('touchstart',aMano,{passive:true});
   /* arrastrar con el mouse (con el dedo ya lo hace el navegador) */
   let arr=null;
   cinta.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0||e.offsetY>cinta.clientHeight)return;   // sobre la barra de desplazamiento no se arrastra
@@ -290,14 +291,17 @@ reelsEstado();
   addEventListener('pointermove',e=>{if(!arr)return;const dx=e.clientX-arr.x;if(Math.abs(dx)>4){arr.movio=true;cinta.classList.add('arrastrando');}if(arr.movio){cinta.scrollLeft=arr.s-dx;aMano();}});
   addEventListener('pointerup',()=>{if(!arr)return;const m=arr.movio;arr=null;cinta.classList.remove('arrastrando');if(m)cinta.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();},{capture:true,once:true});});
   cinta.addEventListener('dragstart',e=>e.preventDefault());
-  /* cualquier movimiento que no hizo la animación (barra, teclado, lector) cuenta como a mano */
-  cinta.addEventListener('scroll',()=>{if(Math.abs(cinta.scrollLeft-puesto)>1){pos=cinta.scrollLeft;aMano();}},{passive:true});
+  /* cualquier movimiento que no hizo la animación (ruedita, barra, teclado, dedo) cuenta como a mano */
+  cinta.addEventListener('scroll',()=>{if(Math.abs(cinta.scrollLeft-puesto)>1){pos=cinta.scrollLeft;ritmo=0;aMano();}},{passive:true});
+  /* Se frena con el mouse encima, con el foco de teclado (no con un clic) o mientras la
+     mueven; arranca y frena suave: `ritmo` va de 0 a 1 en medio segundo. */
   function paso(t){
     const dt=Math.min(t-(antes||t),64);antes=t;
-    const corre=!quieto.matches&&!encima&&!cinta.matches(':hover')&&!arr&&t>manoHasta&&!document.hidden;
-    if(!corre){pos=cinta.scrollLeft;puesto=pos;}
+    const corre=!quieto.matches&&!cinta.matches(':hover')&&!cinta.matches(':focus-visible')&&!arr&&t>manoHasta&&!document.hidden;
+    ritmo+=((corre?1:0)-ritmo)*Math.min(1,dt/(corre?450:120));
+    if(ritmo<0.01&&!corre){ritmo=0;pos=cinta.scrollLeft;puesto=pos;}
     else{
-      pos+=VEL*dt/1000;
+      pos+=VEL*ritmo*dt/1000;
       const m=mitad();if(m>0&&pos>=m)pos-=m;
       cinta.scrollLeft=pos;puesto=cinta.scrollLeft;
     }
@@ -370,7 +374,17 @@ $('#proximas').hidden=!proximas.length;
 $('#siempre').innerHTML=C.novedades.filter(n=>!n.fecha).map(n=>`<div><dt>${n.titulo}<span class="badge">${n.cuando}</span></dt><dd>${n.detalle}</dd></div>`).join('');
 
 /* ---- dónde ---- */
-if(C.gym.mapaEmbed)$('#mapa').innerHTML=`<iframe src="${C.gym.mapaEmbed}" title="Mapa: Natura Gym en ${C.gym.direccion}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>`;
+/* Mapa que se mueve y hace zoom con la ruedita (Leaflet + OpenStreetMap). El de Google
+   incrustado sin clave no deja hacer zoom con la ruedita: pide Ctrl. */
+if(window.L&&C.gym.ubicacion){
+  const u=C.gym.ubicacion;
+  const mapa=L.map('mapa',{scrollWheelZoom:true,zoomControl:true}).setView([u.lat,u.lng],u.zoom||16);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(mapa);
+  const pin=L.divIcon({className:'pin-gym',html:'<span></span>',iconSize:[28,28],iconAnchor:[14,28],popupAnchor:[0,-28]});
+  L.marker([u.lat,u.lng],{icon:pin,title:'Natura Gym',alt:'Natura Gym'}).addTo(mapa)
+    .bindPopup(`<b>Natura Gym</b><br>${C.gym.direccion}<br><a href="${C.gym.comoLlegar}" target="_blank" rel="noopener">Cómo llegar en Google Maps</a>`,{autoPan:false})
+    .openPopup();
+}
 $('#direccion').innerHTML=`<b>${C.gym.direccion}</b>. ${C.gym.horario}.`;
 $('#contacto-datos').innerHTML=`<dt>WhatsApp</dt><dd>${C.gym.whatsappTexto}</dd><dt>Instagram</dt><dd>@${C.gym.instagram}</dd><dt>Kinesiología</dt><dd>${C.kinesiologia.telefono}</dd>`;
 $('#btn-wa').href=wa(INFO);
