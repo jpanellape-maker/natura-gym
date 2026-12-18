@@ -16,7 +16,7 @@
 
 <header class="barra">
   <div class="barra-int">
-    <img class="logo" src="recursos/logo.png" alt="">
+    <img class="logo" src="recursos/logo-barra.png" alt="">
     <span class="nombre">Natura Gym</span>
     <div class="puntos" id="puntos" aria-hidden="true"></div>
     <button class="btn-icono menu" type="button" id="menu" aria-label="Menú" aria-expanded="false" aria-controls="nav"></button>
@@ -31,7 +31,7 @@
       <a class="parada" href="#comunidad">Comunidad</a>
       <a class="parada" href="#donde">Dónde</a>
       <div class="cuenta-btns" id="cuenta-btns">
-        <a class="btn btn-fantasma btn-compacto" id="btn-ingresar" href="#" target="_blank" rel="noopener" hidden>Ingresar</a>
+        <a class="btn btn-fantasma btn-compacto" id="btn-ingresar" href="#" hidden>Ingresar</a>
         <a class="btn btn-primario btn-compacto" id="btn-info-barra" href="#" target="_blank" rel="noopener">Más información</a>
       </div>
     </nav>
@@ -189,12 +189,14 @@ const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* ---- entrada ----
    Por ahora no hay alta ni cobro en la página (reunión con Yani, 24/09): todo botón
-   de «quiero ser socio» abre WhatsApp. «Ingresar» lleva a Mis Actividades si hay link. */
+   de «quiero ser socio» abre WhatsApp. «Mi cuenta» lleva a entrar o crear la cuenta del
+   socio (29/09); si está apagado y hay link de Mis Actividades, «Ingresar» va ahí. */
 const INFO='Hola, quiero más información del gym';
 $('#lema').innerHTML=`${C.gym.lema[0]}<em>${C.gym.lema[1]}</em>`;
 $('#bajada').textContent=C.gym.bajada;
 ['#btn-wa-arriba','#btn-info-barra','#pie-wa'].forEach(s=>$(s).href=wa(INFO));
-if(C.gym.misActividades){$('#btn-ingresar').href=C.gym.misActividades;$('#btn-ingresar').hidden=false;}
+if(C.cuentas){$('#btn-ingresar').href='ingresar.html';$('#btn-ingresar').textContent='Mi cuenta';$('#btn-ingresar').hidden=false;}
+else if(C.gym.misActividades){Object.assign($('#btn-ingresar'),{href:C.gym.misActividades,target:'_blank',rel:'noopener',hidden:false});}
 const medio=src=>/\.(mp4|webm)$/i.test(src)?`<video src="${src}" autoplay muted loop playsinline></video>`:`<img src="${src}" alt="">`;
 if(C.portada.foto)$('#video-puerta').innerHTML=medio(C.portada.foto);
 else $('#etq-video').innerHTML=`${ic('camara')} ${C.portada.etiqueta}`;
@@ -260,7 +262,7 @@ addEventListener('resize',reelsEstado);
 reelsEstado();
 
 /* ---- profes ---- */
-$('#equipo').innerHTML=C.profes.map(p=>`<div class="p"><div class="foto">${p.foto?`<img src="${p.foto}" alt="">`:`<i aria-hidden="true">${p.ini}</i>${marcador('Foto con la remera del gym')}`}</div><div><b>${p.nombre}</b>${p.que?`<small>${p.que}</small>`:''}</div></div>`).join('');
+$('#equipo').innerHTML=C.profes.map(p=>`<div class="p"><div class="foto">${p.foto?`<img src="${p.foto}" alt="" loading="lazy">`:`<i aria-hidden="true">${p.ini}</i>${marcador('Foto con la remera del gym')}`}</div><div><b>${p.nombre}</b>${p.que?`<small>${p.que}</small>`:''}${p.horas?`<small class="horas">${p.horas}</small>`:''}</div></div>`).join('');
 
 /* ---- centro integral ---- */
 $('#areas').innerHTML=C.integral.map(a=>{
@@ -335,7 +337,10 @@ const abrirMapa=()=>window.open(C.gym.mapa,'_blank','noopener');
 $('#mapa').onclick=abrirMapa;$('#mapa').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();abrirMapa();}};
 
 /* ---- alianzas: la cinta corre sola; va dos veces seguidas para que no tenga corte ---- */
-const logos=C.alianzas.map(a=>`<span class="marca-a">${a.logo?`<img src="${a.logo}" alt="${a.nombre}">`:a.nombre}</span>`).join('');
+/* Todos los logos con el mismo peso: misma superficie, no misma altura (un logo
+   muy ancho queda más bajo, uno cuadrado más alto, con tope en 48 px). */
+window.pesoLogo=img=>{const r=img.naturalWidth/img.naturalHeight;img.style.height=Math.min(48,Math.sqrt(4800/r)).toFixed(1)+'px';};
+const logos=C.alianzas.map(a=>`<span class="marca-a">${a.logo?`<img src="${a.logo}" alt="${a.nombre}" onload="pesoLogo(this)">`:a.nombre}</span>`).join('');
 $('#cinta').innerHTML=`<div>${logos}</div><div aria-hidden="true">${logos}</div>`;
 
 /* ---- navegación: menú, parada activa y progreso del recorrido ---- */

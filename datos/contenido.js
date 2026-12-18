@@ -23,6 +23,9 @@ window.CONTENIDO = {
   // Dante no quiere publicar precios: con false, los planes muestran qué incluye
   // cada uno y el botón abre WhatsApp. Con true vuelven los precios y el toggle.
   mostrarPrecios: false,
+  // Cuenta propia del socio (29/09). Desde el 13/10 el sistema es sólo de administración:
+  // los socios no tienen cuenta y la página no muestra «Mi cuenta».
+  cuentas: false,
   // Cómo se paga mientras no haya cobro en la página.
   comoPagar: 'Pagás en el gym o por transferencia y mandás el comprobante al WhatsApp del gym.',
 
@@ -65,13 +68,17 @@ window.CONTENIDO = {
     { nombre: 'Estética', foto: '' },
   ],
 
-  // Profes en el orden que pasó Yani (24/09). Fotos: todos con la remera del gym, en
-  // el mismo lugar. `que` vacío = falta que el gym diga qué da cada uno.
+  // Equipo: fotos y fichas que pasó el gym por Drive (carpeta «- WEB», 15/12).
+  //   que   → qué hace (vacío = el gym no lo dijo)
+  //   horas → cuándo está (vacío = no se muestra)
   profes: [
-    { ini: 'L', nombre: 'Leana', que: '', foto: '' },
-    { ini: 'F', nombre: 'Flor', que: '', foto: '' },
-    { ini: 'V', nombre: 'Valen', que: '', foto: '' },
-    { ini: 'D', nombre: 'Dante', que: 'Sala · turno noche', foto: '' },
+    { ini: 'L', nombre: 'Leandro Quevedo', que: 'Sala · Cross funcional, Híbrido y Box', horas: 'Sala: lun a vie 6:30 a 11 · mar y jue 16 a 17', foto: 'recursos/profes/leandro-quevedo.jpg' },
+    { ini: 'V', nombre: 'Valentina Werlen', que: 'Sala · turno tarde', horas: 'Lun a mié 17 a 22 · jue y vie 17 a 21', foto: 'recursos/profes/valentina-werlen.jpg' },
+    { ini: 'D', nombre: 'Dante Lupo', que: 'Sala · turno noche', horas: 'Lun a vie 18 a 22', foto: 'recursos/profes/dante-lupo.jpg' },
+    { ini: 'N', nombre: 'Nahuel Pereyra', que: '', horas: 'Lun, mié y vie 9:30, 16, 18 y 19:30 (avanzado) · mar y jue 9:30, 17 y 19', foto: 'recursos/profes/nahuel-pereyra.jpg' },
+    { ini: 'L', nombre: 'Luciano Pagano', que: '', horas: '', foto: 'recursos/profes/luciano-pagano.jpg' },
+    { ini: 'L', nombre: 'Laura Davoli', que: 'Kinesióloga · responsable de kinesiología', horas: '', foto: 'recursos/profes/laura-davoli.jpg' },
+    { ini: 'F', nombre: 'Florencia Torres', que: 'Recepción · turno mañana', horas: 'Lun, mié y vie 7 a 13 · mar y jue 7 a 14', foto: 'recursos/profes/florencia-torres.jpg' },
   ],
   kinesiologia: { telefono: '358 413 5318' },
 
@@ -81,10 +88,10 @@ window.CONTENIDO = {
   integral: [
     { id: 'kinesiologia', nombre: 'Kinesiología', foto: '',
       detalle: 'Rehabilitación de lesiones, masajes, relajación y recuperación después de entrenar.',
-      quienes: ['Fede', 'Lau'], contacto: '358 413 5318', contactoWa: '5493584135318' },
+      quienes: ['Fede', 'Laura'], contacto: '358 413 5318', contactoWa: '5493584135318' },
     { id: 'nutricion', nombre: 'Nutrición', foto: '',
       detalle: 'Un plan de alimentación que acompañe tu objetivo de entrenamiento.',
-      quienes: [], contacto: '', contactoWa: '' },
+      quienes: ['Florencia Vélez'], contacto: '', contactoWa: '' },
     { id: 'estetica', nombre: 'Estética', foto: '',
       detalle: 'Equipos de estética corporal. Desde Premium, con descuento en las primeras sesiones.',
       quienes: [], contacto: '', contactoWa: '' },
@@ -103,17 +110,24 @@ window.CONTENIDO = {
     { fecha: null, cuando: 'Fin de año', tipo: 'Fiesta', titulo: 'Natura Fest', detalle: 'La fiesta de fin de año del gym.', foto: '' },
   ],
 
-  // Cinta de logos al final de la página. `logo` = ruta al PNG/JPG (carpeta
-  // recursos/alianzas/); vacío = se muestra el nombre. Los logos los junta Yani.
+  // Cinta de logos al final de la página. `logo` = ruta al PNG en blanco, recortado
+  // y a 80 px de alto (recursos/alianzas/); vacío = se muestra el nombre.
+  // Logos del Drive del gym (15/12), pasados a blanco para que la cinta sea pareja.
   alianzas: [
-    { nombre: 'Powerade', logo: '' },
+    { nombre: 'Powerade', logo: 'recursos/alianzas/powerade.png' },
     { nombre: 'Across Sport Nutrition', logo: '' },
-    { nombre: 'Naranja X', logo: '' },
-    { nombre: 'Sancor Seguros', logo: '' },
-    { nombre: 'Prevención Salud', logo: '' },
-    { nombre: 'AGEC', logo: '' },
-    { nombre: 'La Urumpta Hotel & Spa', logo: '' },
+    { nombre: 'Naranja X', logo: 'recursos/alianzas/naranja-x.png' },
+    { nombre: 'Prevención Salud de Sancor Seguros', logo: 'recursos/alianzas/prevencion-salud.png' },
+    { nombre: 'AGEC Río Cuarto', logo: 'recursos/alianzas/agec.png' },
+    { nombre: 'La Urumpta Hotel & Spa', logo: 'recursos/alianzas/la-urumpta.png' },
     { nombre: 'Naturaventura', logo: '' },
+    { nombre: 'Depor Gym R4', logo: 'recursos/alianzas/depor-gym.png' },
+    { nombre: 'Vitnik', logo: 'recursos/alianzas/vitnik.png' },
+    { nombre: 'Florencia Vélez · Nutrición integral', logo: 'recursos/alianzas/florencia-velez.png' },
+    { nombre: 'Compagnucci Social', logo: 'recursos/alianzas/compagnucci-social.png' },
+    { nombre: 'La Bancaria', logo: 'recursos/alianzas/la-bancaria.png' },
+    { nombre: 'Judiciales Río Cuarto', logo: 'recursos/alianzas/judiciales.png' },
+    { nombre: 'Círculo de Suboficiales de la Fuerza Aérea · Río Cuarto', logo: 'recursos/alianzas/pucara.png' },
   ],
 
   // Beneficios: lo que el socio recibe además de entrenar. Fuente: historias de

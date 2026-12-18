@@ -35,6 +35,7 @@ const I={
   chev:'<path d="M9 6l6 6-6 6"/>',
   atras:'<path d="M15 18l-6-6 6-6"/>',
   wa:'<path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 21l2-5.3A8.5 8.5 0 1 1 21 11.5z"/>',
+  seguimiento:'<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
   reloj:'<circle cx="12" cy="12" r="10"/><path d="M12 7v5l3 2"/>',
   lapiz:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
   basura:'<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/>',
