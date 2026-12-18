@@ -8,8 +8,9 @@
 <meta name="description" content="Natura Gym and Fitness: musculación, funcional, calistenia, cross, kinesiología, nutrición y estética en Av. Marconi 853, Río Cuarto. Clases, profes, planes y comunidad.">
 <meta name="theme-color" content="#0F1216">
 <link rel="icon" href="recursos/logo.png">
-<link rel="stylesheet" href="estilos/ds.css">
-<link rel="stylesheet" href="estilos/sitio.css">
+<!-- ?v= : versión de los archivos. Cambiarla al subir cambios, así el navegador no usa los viejos guardados. -->
+<link rel="stylesheet" href="estilos/ds.css?v=20261218b">
+<link rel="stylesheet" href="estilos/sitio.css?v=20261218b">
 <script>(function(){var t=new URLSearchParams(location.search).get('tema');document.documentElement.dataset.theme=t==='light'?'light':'dark';})();</script>
 </head>
 <body>
@@ -179,8 +180,8 @@
 
 <footer>Natura Gym and Fitness · Río Cuarto, Córdoba · <a id="pie-wa" href="#" target="_blank" rel="noopener">Más información</a></footer>
 
-<script src="js/ds.js"></script>
-<script src="datos/contenido.js"></script>
+<script src="js/ds.js?v=20261218b"></script>
+<script src="datos/contenido.js?v=20261218b"></script>
 <script>
 const {$,$$,ARS,ic}=DS;
 const C=CONTENIDO;
@@ -369,7 +370,7 @@ $('#proximas').hidden=!proximas.length;
 $('#siempre').innerHTML=C.novedades.filter(n=>!n.fecha).map(n=>`<div><dt>${n.titulo}<span class="badge">${n.cuando}</span></dt><dd>${n.detalle}</dd></div>`).join('');
 
 /* ---- dónde ---- */
-$('#mapa').innerHTML=`<iframe src="${C.gym.mapaEmbed}" title="Mapa: Natura Gym en ${C.gym.direccion}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>`;
+if(C.gym.mapaEmbed)$('#mapa').innerHTML=`<iframe src="${C.gym.mapaEmbed}" title="Mapa: Natura Gym en ${C.gym.direccion}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>`;
 $('#direccion').innerHTML=`<b>${C.gym.direccion}</b>. ${C.gym.horario}.`;
 $('#contacto-datos').innerHTML=`<dt>WhatsApp</dt><dd>${C.gym.whatsappTexto}</dd><dt>Instagram</dt><dd>@${C.gym.instagram}</dd><dt>Kinesiología</dt><dd>${C.kinesiologia.telefono}</dd>`;
 $('#btn-wa').href=wa(INFO);
